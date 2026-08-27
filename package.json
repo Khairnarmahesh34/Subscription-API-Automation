@@ -1,0 +1,20 @@
+{
+  "name": "subscription-api-automation",
+  "version": "1.0.0",
+  "description": "Enterprise level API automation for subscription services",
+  "main": "run.js",
+  "scripts": {
+    "test": "mocha modules/tests/**/*.js",
+    "start": "node run.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
+    "ejs": "^3.1.9",
+    "mocha": "^10.2.0",
+    "chai": "^4.3.10"
+  },
+  "author": "",
+  "license": "ISC"
+}

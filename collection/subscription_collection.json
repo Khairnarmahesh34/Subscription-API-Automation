@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Subscription API Collection",
+    "description": "Collection of subscription API endpoints"
+  },
+  "item": [
+    {
+      "name": "Get Subscription",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/subscription/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["subscription", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Subscription",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"12345\",\n  \"plan\": \"premium\",\n  \"duration\": 12\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/subscription",
+          "host": ["{{baseUrl}}"],
+          "path": ["subscription"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.example.com"
+    },
+    {
+      "key": "userId",
+      "value": "12345"
+    }
+  ]
+}

@@ -1,0 +1,3726 @@
+{
+	"id": "896a84d2-3fd8-47f6-87dd-1e8afe75011b",
+	"name": "Sadad Subscription API Collection",
+	"timestamp": "2025-12-30T12:03:37.979Z",
+	"collection_id": "49791949-77a2088f-4ad1-4711-927b-f2fc0cd6d6a4",
+	"folder_id": 0,
+	"environment_id": "49791949-8b69d11e-14fe-4269-b81f-7343688e1792",
+	"totalPass": 199,
+	"delay": 0,
+	"persist": true,
+	"status": "error",
+	"startedAt": "2025-12-30T12:03:18.601Z",
+	"totalFail": 1,
+	"results": [
+		{
+			"id": "2aaabba5-c225-4074-821c-a610dff20130",
+			"name": "Basic Health Check",
+			"url": "https://sd.secretdemo.com/subscription/api/health",
+			"time": 16,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7718db10-91cf-4f88-a6ab-b4b6a425da03",
+			"name": "Detailed Health Check",
+			"url": "https://sd.secretdemo.com/subscription/api/health/detailed",
+			"time": 1040,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1040
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "46bbe00f-46e5-4f2f-8a61-bc4484ecc923",
+			"name": "Readiness Check",
+			"url": "https://sd.secretdemo.com/subscription/api/health/ready",
+			"time": 30,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				30
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "0552bc94-9453-49f6-82da-249620f89905",
+			"name": "Liveness Check",
+			"url": "https://sd.secretdemo.com/subscription/api/health/live",
+			"time": 26,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				26
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "4beac525-91ef-4d91-85dc-258f209a373d",
+			"name": "Prometheus Metrics",
+			"url": "https://sd.secretdemo.com/subscription/api/metrics/metrics",
+			"time": 1052,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": false
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				1052
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": false
+				}
+			]
+		},
+		{
+			"id": "84fd4de9-a8cf-4324-af93-4eec3cf62a7f",
+			"name": "Application Metrics (JSON)",
+			"url": "https://sd.secretdemo.com/subscription/api/metrics/metrics/json",
+			"time": 31,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				31
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "3e9367a2-07ba-4762-8feb-1d086ffd3930",
+			"name": "Metrics Health Check",
+			"url": "https://sd.secretdemo.com/subscription/api/metrics/metrics/health",
+			"time": 1035,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1035
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "c4fe33e0-d4bd-4215-84cd-eb7ae4fadc80",
+			"name": "Sadad Login",
+			"url": "https://sd.secretdemo.com/subscription/api/ext-auth/login",
+			"time": 1604,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1604
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "db86e9fe-2c9a-47f0-9def-c26bda9e1106",
+			"name": "Sadad Verify",
+			"url": "https://sd.secretdemo.com/subscription/api/ext-auth/verify",
+			"time": 1066,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1066
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "53c9e9bb-d056-48fc-9e7f-8b394fc1c531",
+			"name": "Logout (Sadad)",
+			"url": "https://sd.secretdemo.com/subscription/api/ext-auth/logout",
+			"time": 53,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				53
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f3b23631-4a70-43b3-aa5d-ce5d6d9d9064",
+			"name": "Customer Login",
+			"url": "https://sd.secretdemo.com/subscription/api/ext-auth/customer/login",
+			"time": 169,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				169
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "94cd2449-6906-4dc7-93c2-252a16a2d272",
+			"name": "Customer Verify",
+			"url": "https://sd.secretdemo.com/subscription/api/ext-auth/customer/verify",
+			"time": 56,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				56
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "c9435564-aae4-40f5-9d52-c787be6913ce",
+			"name": "Register User",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/register",
+			"time": 364,
+			"responseCode": {
+				"code": 500,
+				"name": "Internal Server Error"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				364
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "cc67f6c5-0271-4858-ac13-d46508d394c3",
+			"name": "Login User",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/login",
+			"time": 50,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				50
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "70a6e36b-0687-43ce-97f2-ad42710337b7",
+			"name": "Refresh Token",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/refresh-token",
+			"time": 37,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				37
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "188bb7b2-36fe-431a-842d-e3ce159ff304",
+			"name": "Logout (Local Auth)",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/logout",
+			"time": 49,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				49
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "daaa75ea-9478-4626-a0a2-349a9a5de6d4",
+			"name": "Forgot Password",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/forgot-password",
+			"time": 58,
+			"responseCode": {
+				"code": 500,
+				"name": "Internal Server Error"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				58
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "037a725f-3da9-4e64-9dd3-7e080e93c2bb",
+			"name": "Reset Password",
+			"url": "https://sd.secretdemo.com/subscription/api/auth/reset-password",
+			"time": 31,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				31
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7830231d-3a18-4ca0-9ac1-af9546e01aa1",
+			"name": "Upload File",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/upload?s3_key=uploads/test-file.txt&content_type=text/plain",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d22a2dd4-8d4c-4dc8-9d16-6bd67f63ef29",
+			"name": "Download File",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/download/uploads/test-file.txt?local_path=/tmp/downloaded-file.txt",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "2d04fe0c-8c84-484b-8457-746ec682d2cc",
+			"name": "Get File Object",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/file/uploads/test-file.txt",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "6ceaa986-5136-4d81-a6c5-4f7f0cb8d794",
+			"name": "Delete File",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/file/uploads/test-file.txt",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "daf98578-27e7-4d11-b60a-b448afbf0750",
+			"name": "List Files",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/list?prefix=uploads/&max_keys=100",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f9bad6e3-6b42-4780-ae88-f47c1e78634e",
+			"name": "Generate Presigned URL",
+			"url": "https://sd.secretdemo.com/subscription/api/s3/presigned-url/uploads/test-file.txt?expiration=3600",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f9ff4393-4380-4323-bf9e-ec3edbfd2786",
+			"name": "Get All Cron Jobs",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/jobs",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "bb50e6c1-22a4-4d76-a6ac-398e264e6797",
+			"name": "Get Cron Job by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/jobs/cleanup_logs",
+			"time": 18,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "a3f6d68f-acfc-4ef2-9f04-366515272289",
+			"name": "Pause Cron Job",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/jobs/cleanup_logs/pause",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "3ca021f3-ceb0-42e9-ac79-ca37e6cd9761",
+			"name": "Resume Cron Job",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/jobs/cleanup_logs/resume",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "29f72d8b-c024-483a-ad83-827c33a0804d",
+			"name": "Remove Cron Job",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/jobs/cleanup_logs",
+			"time": 36,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				36
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "419fbb38-5157-4201-b393-5b9daf642855",
+			"name": "Get Scheduler Status",
+			"url": "https://sd.secretdemo.com/subscription/api/cron/status",
+			"time": 17,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "59325c98-0819-4cf6-ba11-d8e874d36316",
+			"name": "Get Examples",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples?page=1&per_page=10&search=test",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f3cd8a80-a864-4c17-987c-3bef4e11851c",
+			"name": "Get Example by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/1",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "c7fc7c3b-4e7d-48f1-8322-91622f1abbb4",
+			"name": "Create Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples",
+			"time": 19,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "03179a9c-d7aa-4441-96c7-b313affcdd60",
+			"name": "Update Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/1",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "b174b34f-3355-441e-88ed-54c650993d49",
+			"name": "Partial Update Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/1",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "fe960f85-3973-4ed2-9895-b1d2131e10c3",
+			"name": "Delete Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/1",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "ddb15ea6-6f8c-4779-bda2-04b329b19ac3",
+			"name": "Custom Response Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/custom/response",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "e199e521-3dd4-4365-96f0-2db73f9128bb",
+			"name": "Paginated Response Example",
+			"url": "https://sd.secretdemo.com/subscription/api/examples/examples/paginated?page=1&per_page=5",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "20af3e65-d68c-4e98-a200-8f25481021f5",
+			"name": "Get Audit Logs",
+			"url": "https://sd.secretdemo.com/subscription/api/v1/audit/logs?page=1&per_page=20&sort_by=created_at&sort_order=desc",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "99892de8-d73b-42a2-9e1f-f8017ee0118b",
+			"name": "Get Audit Log by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/v1/audit/logs/",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "b71f55af-f794-4747-8ce3-65f7f2221743",
+			"name": "Get User Permissions",
+			"url": "https://sd.secretdemo.com/subscription/api/permissions/me/permissions?merchant_id=4628",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "94b736f7-2d9a-4e10-9084-0836ffb7a5f6",
+			"name": "Check Specific Permission",
+			"url": "https://sd.secretdemo.com/subscription/api/permissions/me/permissions/check?permission=user.read&merchant_id=4628",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "fc492632-a3eb-4dca-8a28-3bf9f1115d77",
+			"name": "Run Audit Cleanup (Admin)",
+			"url": "https://sd.secretdemo.com/subscription/api/audit/retention/cleanup?retention_days=90",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "8629042d-8918-49f8-8560-8fb99e0e108b",
+			"name": "Get Retention Statistics",
+			"url": "https://sd.secretdemo.com/subscription/api/audit/retention/stats",
+			"time": 20,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f2b7fa45-4c84-41e0-b533-31af3ae88c36",
+			"name": "Restore from Archive (Admin)",
+			"url": "https://sd.secretdemo.com/subscription/api/audit/retention/restore?date=2024-01-15",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d389ffdf-2df7-49ff-b322-b2a106ac8d3b",
+			"name": "Get Merchant Profile",
+			"url": "https://sd.secretdemo.com/subscription/api/merchants/me",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "25d83976-2867-4d75-b2b4-b7be3bcd5235",
+			"name": "Get Merchant Permissions",
+			"url": "https://sd.secretdemo.com/subscription/api/merchants/me/permissions",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "949b794e-9e41-4c6d-8237-03dd34f5a61d",
+			"name": "Get Merchant Status",
+			"url": "https://sd.secretdemo.com/subscription/api/merchants/me/status",
+			"time": 24,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				24
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "3e9c8eb9-c00c-4801-aedb-5e6ef4e8c583",
+			"name": "Test Audit Logging",
+			"url": "https://sd.secretdemo.com/subscription/api/merchants/me",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "92b7f3d1-1c05-4adb-8658-568388c5f3e9",
+			"name": "Get Merchant Data",
+			"url": "https://sd.secretdemo.com/subscription/api/merchant-data/data?limit=10&offset=0",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7614a4d8-6041-46e4-9b71-8af2e9272a76",
+			"name": "Create Merchant Data",
+			"url": "https://sd.secretdemo.com/subscription/api/merchant-data/data",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "ab5e2ca7-eb2a-4567-bdcc-1d021c4fbb42",
+			"name": "Test Merchant Data Isolation",
+			"url": "https://sd.secretdemo.com/subscription/api/merchant-data/data/validate-access/999",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d9ec6852-85c6-4c12-a084-7e510c2ecfb9",
+			"name": "Get Supported Languages",
+			"url": "https://sd.secretdemo.com/subscription/api/language/supported",
+			"time": 38,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				38
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "5cfa2787-2a43-42f5-80d1-86af58d82ec8",
+			"name": "Get Current Language",
+			"url": "https://sd.secretdemo.com/subscription/api/language/current",
+			"time": 28,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				28
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9faef245-abe3-4a18-9c01-d13f7d466d65",
+			"name": "Detect Language",
+			"url": "https://sd.secretdemo.com/subscription/api/language/detect?text=Hello World",
+			"time": 34,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				34
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "ec6219fd-4836-4a36-824c-6eb9ea3d50e1",
+			"name": "Test Translation",
+			"url": "https://sd.secretdemo.com/subscription/api/language/test/welcome_message",
+			"time": 31,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				31
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f4a4a810-df15-4188-982a-fc52b74c5280",
+			"name": "Language Health Check",
+			"url": "https://sd.secretdemo.com/subscription/api/language/health",
+			"time": 33,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				33
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "569389bc-345b-4968-81c7-d3a00863e0b6",
+			"name": "Get Service Providers Health",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/health",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "2674dcb7-76d4-4ffd-9c6e-320cd8892215",
+			"name": "Get Service Providers Status",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/status",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "bf39ac9d-7214-4032-90de-afd4de30ff9b",
+			"name": "Get Service Providers Metrics",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/metrics",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "bbb686b3-1b17-49d6-968d-fab3c763f5c6",
+			"name": "Get Available Providers",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/available",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "f49032e4-2ce5-46cf-a74c-9d276577a669",
+			"name": "Switch Service Provider",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/switch",
+			"time": 18,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				18
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "a9a209bc-0d01-428e-8439-d37373d998cf",
+			"name": "Get Provider Types",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/types",
+			"time": 33,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				33
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "4cc3cd7e-f31e-43bb-a021-6daaca39a77a",
+			"name": "Get Provider Health",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/primary/health",
+			"time": 44,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				44
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9d175f32-d872-4101-bec4-28813b773b69",
+			"name": "Get Provider Metrics",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/primary/metrics",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "db21ce7a-082d-4554-884c-8a8370120c88",
+			"name": "Reset Metrics",
+			"url": "https://sd.secretdemo.com/subscription/api/service-providers/reset-metrics",
+			"time": 17,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "68840196-cde4-4d19-8b2f-c99522e77395",
+			"name": "Get Public Plan by Link (Guest Access)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/public/plan-2ZuCcnFPRUK4",
+			"time": 43,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				43
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9086d1f2-bbb3-4370-b153-6568b52aabf7",
+			"name": "Create Plan with Tiers and Frequencies (Active)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans",
+			"time": 25,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "41dcdb0a-fe48-4c05-a9cd-ae74abc1e3e9",
+			"name": "Create Plan as Draft",
+			"url": "https://sd.secretdemo.com/subscription/api/plans",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "363b784a-ff2e-43a0-8556-bc716500cf7a",
+			"name": "Get Plan by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d9cd85d3-41e8-497f-a667-0a72dd7f9743",
+			"name": "Get All Plans",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=10",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "b72ff58d-5eb5-42cc-a42a-09b9bec5283c",
+			"name": "Get Plans - Minimal Data (Performance Optimized)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=10&plan_fields=id,name,plan_code,plan_status&tier_fields=id,name,description&frequency_fields=id,frequency,price&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "01421df0-3388-457f-969a-5fcb369e73da",
+			"name": "Get Plans - Basic Info Only (Fastest)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=50&plan_fields=id,name,plan_code,plan_status&include_tiers=false&include_frequencies=false&exclude_audit_fields=true&exclude_metadata=true",
+			"time": 25,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "6a5c23dc-d325-4353-9703-1c1f6ac18619",
+			"name": "Get Plans - Pricing Info Only",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=10&plan_fields=id,name,plan_code&tier_fields=id,name&frequency_fields=id,frequency,price,discounted_price&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9699068b-ee65-46e8-b152-57ecbbb5fd71",
+			"name": "Get Plans - Clean Data (No Audit Fields)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=10&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d47430ab-a4d5-4fcc-ae16-b77f75edfdfb",
+			"name": "Get Plans with Advanced Filtering (POST)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/filter",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "42bf497e-38ce-4c2e-8ef1-33415d012db5",
+			"name": "Get Plans - Performance Optimized (Minimal Data)",
+			"url": "https://sd.secretdemo.com/subscription/api/plans?page=1&per_page=20&include_tiers=false&include_frequencies=false",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "52f34c3b-c7a8-4d6b-b382-7a822538668e",
+			"name": "Update Plan with Tiers and Frequencies",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "0907e034-421d-4042-b864-ce3cf577926d",
+			"name": "Delete Plan",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/",
+			"time": 25,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9cfc8ec1-e290-42e7-a1e5-5c0975e87c9b",
+			"name": "Update Plan Status - Active",
+			"url": "https://sd.secretdemo.com/subscription/api/plans//status",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7cf61d4b-f9fc-42e6-bd6b-0cb9d0e5aa42",
+			"name": "Update Plan Status - Draft",
+			"url": "https://sd.secretdemo.com/subscription/api/plans//status",
+			"time": 70,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				70
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "17f17f20-d8bd-4609-a61f-4cbf326561fd",
+			"name": "Update Plan Status - Archived",
+			"url": "https://sd.secretdemo.com/subscription/api/plans//status",
+			"time": 28,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				28
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "35d5e74d-488d-4b68-adbc-cc4e03938f0f",
+			"name": "Update Plan Archive Status",
+			"url": "https://sd.secretdemo.com/subscription/api/plans//archive",
+			"time": 20,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7ab4b0fa-8505-4ee2-b1d8-aeb7b1f1a85d",
+			"name": "Get Plans for Dropdown",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/dropdown?page=1&per_page=50",
+			"time": 19,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "56a139c8-d88d-4878-983a-c1d6864f59c6",
+			"name": "Get Plans for Dropdown - Search Example",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/dropdown?search=basic&page=1&per_page=10",
+			"time": 26,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				26
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "2a0ac4b0-9670-42e1-9976-a79c11d65f77",
+			"name": "Get Plans for Dropdown - Large Dataset Example",
+			"url": "https://sd.secretdemo.com/subscription/api/plans/dropdown?page=2&per_page=100",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "acc91a02-eff0-4279-897c-b4de95215659",
+			"name": "Get Public Subscription by Link (Guest Access)",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/plan/plan-2ZuCcnFPRUK4",
+			"time": 286,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				286
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9c815907-68cd-461c-adc6-bdeaba40abdb",
+			"name": "Create Subscription with Customer and Subscription History",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/subscribe-customer",
+			"time": 235,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				235
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "4915b342-481d-49ae-83eb-1093d8772147",
+			"name": "Get Subscriptions (List)",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions?page=1&per_page=10&search=get&plan_id=9602d0ef-5bd2-43dd-bfc3-60dde4bddd03&tier_id=12e7aaeb-0eea-4c91-a726-24a8629da74d&frequency_id=month&subscription_status=1&merchant_id=4628,4629",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "2958abd0-86bc-473c-a50e-04d458f0da4a",
+			"name": "Get Subscription by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/{{subscription_id}}",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9513117e-f948-42fa-91ca-3ca0b7cd5315",
+			"name": "Get Subscription History by ID",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/history/{{subscription_id}}?page=1&per_page=10",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "8f47cf8e-a267-4ea6-bf30-c9de0e7d7b13",
+			"name": "Get Merchants Dropdown",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/merchants",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "d6a99f57-b9d4-42cd-ba9b-b50854287375",
+			"name": "Get Plans Dropdown",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/plans?is_active=true",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "32732c0a-fd34-4010-86e8-27987436405e",
+			"name": "Get Tiers Dropdown",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/tiers?plan_id=433892e2-5285-4f47-be41-ea45c4ff16eb&is_active=true&include_frequency=true",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "9085b9c9-3a0d-49ed-8e05-20001a3469ce",
+			"name": "Pause/Resume Subscription (Pause or Resume)",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/pause-resume-subscription/{{subscription_id}}",
+			"time": 22,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "2e5be8ed-e4a0-4684-b992-7c35c743a7ce",
+			"name": "Process Subscription Actions",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/actions/process",
+			"time": 23,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "e2a540cb-1a39-467a-bc08-4542753ba5c7",
+			"name": "Get Dashboard Data",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/dashboard",
+			"time": 24,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				24
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "e2660a0a-1be7-45b3-bb42-c137d23e3a92",
+			"name": "Get Dashboard Metrics Only",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/dashboard/metrics?period=week",
+			"time": 20,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "e75db306-d083-4ea8-aadc-64c17fc90ad9",
+			"name": "Get Dashboard Chart Data",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/dashboard/chart-data",
+			"time": 21,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		},
+		{
+			"id": "7d8dba33-24ff-44b3-94d2-b9e0ca0417be",
+			"name": "Bulk Subscribe Customers (CSV Upload)",
+			"url": "https://sd.secretdemo.com/subscription/api/subscriptions/subscribe-customers/bulk?mode_flag=1",
+			"time": 49,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Response time is less than 5000ms": true,
+				"Response has proper content type": true
+			},
+			"testPassFailCounts": {
+				"Response time is less than 5000ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has proper content type": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				49
+			],
+			"allTests": [
+				{
+					"Response time is less than 5000ms": true,
+					"Response has proper content type": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 9149,
+	"collection": {
+		"requests": [
+			{
+				"id": "2aaabba5-c225-4074-821c-a610dff20130",
+				"method": "GET"
+			},
+			{
+				"id": "7718db10-91cf-4f88-a6ab-b4b6a425da03",
+				"method": "GET"
+			},
+			{
+				"id": "46bbe00f-46e5-4f2f-8a61-bc4484ecc923",
+				"method": "GET"
+			},
+			{
+				"id": "0552bc94-9453-49f6-82da-249620f89905",
+				"method": "GET"
+			},
+			{
+				"id": "4beac525-91ef-4d91-85dc-258f209a373d",
+				"method": "GET"
+			},
+			{
+				"id": "84fd4de9-a8cf-4324-af93-4eec3cf62a7f",
+				"method": "GET"
+			},
+			{
+				"id": "3e9367a2-07ba-4762-8feb-1d086ffd3930",
+				"method": "GET"
+			},
+			{
+				"id": "c4fe33e0-d4bd-4215-84cd-eb7ae4fadc80",
+				"method": "POST"
+			},
+			{
+				"id": "db86e9fe-2c9a-47f0-9def-c26bda9e1106",
+				"method": "POST"
+			},
+			{
+				"id": "53c9e9bb-d056-48fc-9e7f-8b394fc1c531",
+				"method": "POST"
+			},
+			{
+				"id": "f3b23631-4a70-43b3-aa5d-ce5d6d9d9064",
+				"method": "POST"
+			},
+			{
+				"id": "94cd2449-6906-4dc7-93c2-252a16a2d272",
+				"method": "POST"
+			},
+			{
+				"id": "c9435564-aae4-40f5-9d52-c787be6913ce",
+				"method": "POST"
+			},
+			{
+				"id": "cc67f6c5-0271-4858-ac13-d46508d394c3",
+				"method": "POST"
+			},
+			{
+				"id": "70a6e36b-0687-43ce-97f2-ad42710337b7",
+				"method": "POST"
+			},
+			{
+				"id": "188bb7b2-36fe-431a-842d-e3ce159ff304",
+				"method": "POST"
+			},
+			{
+				"id": "daaa75ea-9478-4626-a0a2-349a9a5de6d4",
+				"method": "POST"
+			},
+			{
+				"id": "037a725f-3da9-4e64-9dd3-7e080e93c2bb",
+				"method": "POST"
+			},
+			{
+				"id": "7830231d-3a18-4ca0-9ac1-af9546e01aa1",
+				"method": "POST"
+			},
+			{
+				"id": "d22a2dd4-8d4c-4dc8-9d16-6bd67f63ef29",
+				"method": "GET"
+			},
+			{
+				"id": "2d04fe0c-8c84-484b-8457-746ec682d2cc",
+				"method": "GET"
+			},
+			{
+				"id": "6ceaa986-5136-4d81-a6c5-4f7f0cb8d794",
+				"method": "DELETE"
+			},
+			{
+				"id": "daf98578-27e7-4d11-b60a-b448afbf0750",
+				"method": "GET"
+			},
+			{
+				"id": "f9bad6e3-6b42-4780-ae88-f47c1e78634e",
+				"method": "GET"
+			},
+			{
+				"id": "f9ff4393-4380-4323-bf9e-ec3edbfd2786",
+				"method": "GET"
+			},
+			{
+				"id": "bb50e6c1-22a4-4d76-a6ac-398e264e6797",
+				"method": "GET"
+			},
+			{
+				"id": "a3f6d68f-acfc-4ef2-9f04-366515272289",
+				"method": "POST"
+			},
+			{
+				"id": "3ca021f3-ceb0-42e9-ac79-ca37e6cd9761",
+				"method": "POST"
+			},
+			{
+				"id": "29f72d8b-c024-483a-ad83-827c33a0804d",
+				"method": "DELETE"
+			},
+			{
+				"id": "419fbb38-5157-4201-b393-5b9daf642855",
+				"method": "GET"
+			},
+			{
+				"id": "59325c98-0819-4cf6-ba11-d8e874d36316",
+				"method": "GET"
+			},
+			{
+				"id": "f3cd8a80-a864-4c17-987c-3bef4e11851c",
+				"method": "GET"
+			},
+			{
+				"id": "c7fc7c3b-4e7d-48f1-8322-91622f1abbb4",
+				"method": "POST"
+			},
+			{
+				"id": "03179a9c-d7aa-4441-96c7-b313affcdd60",
+				"method": "PUT"
+			},
+			{
+				"id": "b174b34f-3355-441e-88ed-54c650993d49",
+				"method": "PATCH"
+			},
+			{
+				"id": "fe960f85-3973-4ed2-9895-b1d2131e10c3",
+				"method": "DELETE"
+			},
+			{
+				"id": "ddb15ea6-6f8c-4779-bda2-04b329b19ac3",
+				"method": "GET"
+			},
+			{
+				"id": "e199e521-3dd4-4365-96f0-2db73f9128bb",
+				"method": "GET"
+			},
+			{
+				"id": "20af3e65-d68c-4e98-a200-8f25481021f5",
+				"method": "GET"
+			},
+			{
+				"id": "99892de8-d73b-42a2-9e1f-f8017ee0118b",
+				"method": "GET"
+			},
+			{
+				"id": "b71f55af-f794-4747-8ce3-65f7f2221743",
+				"method": "GET"
+			},
+			{
+				"id": "94b736f7-2d9a-4e10-9084-0836ffb7a5f6",
+				"method": "GET"
+			},
+			{
+				"id": "fc492632-a3eb-4dca-8a28-3bf9f1115d77",
+				"method": "POST"
+			},
+			{
+				"id": "8629042d-8918-49f8-8560-8fb99e0e108b",
+				"method": "GET"
+			},
+			{
+				"id": "f2b7fa45-4c84-41e0-b533-31af3ae88c36",
+				"method": "POST"
+			},
+			{
+				"id": "d389ffdf-2df7-49ff-b322-b2a106ac8d3b",
+				"method": "GET"
+			},
+			{
+				"id": "25d83976-2867-4d75-b2b4-b7be3bcd5235",
+				"method": "GET"
+			},
+			{
+				"id": "949b794e-9e41-4c6d-8237-03dd34f5a61d",
+				"method": "GET"
+			},
+			{
+				"id": "3e9c8eb9-c00c-4801-aedb-5e6ef4e8c583",
+				"method": "PUT"
+			},
+			{
+				"id": "92b7f3d1-1c05-4adb-8658-568388c5f3e9",
+				"method": "GET"
+			},
+			{
+				"id": "7614a4d8-6041-46e4-9b71-8af2e9272a76",
+				"method": "POST"
+			},
+			{
+				"id": "ab5e2ca7-eb2a-4567-bdcc-1d021c4fbb42",
+				"method": "GET"
+			},
+			{
+				"id": "d9ec6852-85c6-4c12-a084-7e510c2ecfb9",
+				"method": "GET"
+			},
+			{
+				"id": "5cfa2787-2a43-42f5-80d1-86af58d82ec8",
+				"method": "GET"
+			},
+			{
+				"id": "9faef245-abe3-4a18-9c01-d13f7d466d65",
+				"method": "GET"
+			},
+			{
+				"id": "ec6219fd-4836-4a36-824c-6eb9ea3d50e1",
+				"method": "GET"
+			},
+			{
+				"id": "f4a4a810-df15-4188-982a-fc52b74c5280",
+				"method": "GET"
+			},
+			{
+				"id": "569389bc-345b-4968-81c7-d3a00863e0b6",
+				"method": "GET"
+			},
+			{
+				"id": "2674dcb7-76d4-4ffd-9c6e-320cd8892215",
+				"method": "GET"
+			},
+			{
+				"id": "bf39ac9d-7214-4032-90de-afd4de30ff9b",
+				"method": "GET"
+			},
+			{
+				"id": "bbb686b3-1b17-49d6-968d-fab3c763f5c6",
+				"method": "GET"
+			},
+			{
+				"id": "f49032e4-2ce5-46cf-a74c-9d276577a669",
+				"method": "POST"
+			},
+			{
+				"id": "a9a209bc-0d01-428e-8439-d37373d998cf",
+				"method": "GET"
+			},
+			{
+				"id": "4cc3cd7e-f31e-43bb-a021-6daaca39a77a",
+				"method": "GET"
+			},
+			{
+				"id": "9d175f32-d872-4101-bec4-28813b773b69",
+				"method": "GET"
+			},
+			{
+				"id": "db21ce7a-082d-4554-884c-8a8370120c88",
+				"method": "POST"
+			},
+			{
+				"id": "68840196-cde4-4d19-8b2f-c99522e77395",
+				"method": "GET"
+			},
+			{
+				"id": "9086d1f2-bbb3-4370-b153-6568b52aabf7",
+				"method": "POST"
+			},
+			{
+				"id": "41dcdb0a-fe48-4c05-a9cd-ae74abc1e3e9",
+				"method": "POST"
+			},
+			{
+				"id": "363b784a-ff2e-43a0-8556-bc716500cf7a",
+				"method": "GET"
+			},
+			{
+				"id": "d9cd85d3-41e8-497f-a667-0a72dd7f9743",
+				"method": "GET"
+			},
+			{
+				"id": "b72ff58d-5eb5-42cc-a42a-09b9bec5283c",
+				"method": "GET"
+			},
+			{
+				"id": "01421df0-3388-457f-969a-5fcb369e73da",
+				"method": "GET"
+			},
+			{
+				"id": "6a5c23dc-d325-4353-9703-1c1f6ac18619",
+				"method": "GET"
+			},
+			{
+				"id": "9699068b-ee65-46e8-b152-57ecbbb5fd71",
+				"method": "GET"
+			},
+			{
+				"id": "d47430ab-a4d5-4fcc-ae16-b77f75edfdfb",
+				"method": "POST"
+			},
+			{
+				"id": "42bf497e-38ce-4c2e-8ef1-33415d012db5",
+				"method": "GET"
+			},
+			{
+				"id": "52f34c3b-c7a8-4d6b-b382-7a822538668e",
+				"method": "PUT"
+			},
+			{
+				"id": "0907e034-421d-4042-b864-ce3cf577926d",
+				"method": "DELETE"
+			},
+			{
+				"id": "9cfc8ec1-e290-42e7-a1e5-5c0975e87c9b",
+				"method": "PUT"
+			},
+			{
+				"id": "7cf61d4b-f9fc-42e6-bd6b-0cb9d0e5aa42",
+				"method": "PUT"
+			},
+			{
+				"id": "17f17f20-d8bd-4609-a61f-4cbf326561fd",
+				"method": "PUT"
+			},
+			{
+				"id": "35d5e74d-488d-4b68-adbc-cc4e03938f0f",
+				"method": "PUT"
+			},
+			{
+				"id": "7ab4b0fa-8505-4ee2-b1d8-aeb7b1f1a85d",
+				"method": "GET"
+			},
+			{
+				"id": "56a139c8-d88d-4878-983a-c1d6864f59c6",
+				"method": "GET"
+			},
+			{
+				"id": "2a0ac4b0-9670-42e1-9976-a79c11d65f77",
+				"method": "GET"
+			},
+			{
+				"id": "acc91a02-eff0-4279-897c-b4de95215659",
+				"method": "GET"
+			},
+			{
+				"id": "9c815907-68cd-461c-adc6-bdeaba40abdb",
+				"method": "POST"
+			},
+			{
+				"id": "4915b342-481d-49ae-83eb-1093d8772147",
+				"method": "GET"
+			},
+			{
+				"id": "2958abd0-86bc-473c-a50e-04d458f0da4a",
+				"method": "GET"
+			},
+			{
+				"id": "9513117e-f948-42fa-91ca-3ca0b7cd5315",
+				"method": "GET"
+			},
+			{
+				"id": "8f47cf8e-a267-4ea6-bf30-c9de0e7d7b13",
+				"method": "GET"
+			},
+			{
+				"id": "d6a99f57-b9d4-42cd-ba9b-b50854287375",
+				"method": "GET"
+			},
+			{
+				"id": "32732c0a-fd34-4010-86e8-27987436405e",
+				"method": "GET"
+			},
+			{
+				"id": "9085b9c9-3a0d-49ed-8e05-20001a3469ce",
+				"method": "PUT"
+			},
+			{
+				"id": "2e5be8ed-e4a0-4684-b992-7c35c743a7ce",
+				"method": "GET"
+			},
+			{
+				"id": "e2a540cb-1a39-467a-bc08-4542753ba5c7",
+				"method": "GET"
+			},
+			{
+				"id": "e2660a0a-1be7-45b3-bb42-c137d23e3a92",
+				"method": "GET"
+			},
+			{
+				"id": "e75db306-d083-4ea8-aadc-64c17fc90ad9",
+				"method": "GET"
+			},
+			{
+				"id": "7d8dba33-24ff-44b3-94d2-b9e0ca0417be",
+				"method": "POST"
+			},
+			{
+				"id": "f3a49cd3-8a62-4cea-94b7-15b031194936",
+				"method": "PUT"
+			}
+		]
+	}
+}

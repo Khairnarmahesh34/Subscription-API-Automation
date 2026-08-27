@@ -1,0 +1,6178 @@
+{
+	"info": {
+		"_postman_id": "77a2088f-4ad1-4711-927b-f2fc0cd6d6a4",
+		"name": "Sadad Subscription API Collection",
+		"description": "Comprehensive Postman collection for testing all Sadad Subscription endpoints including External Authentication, Health Checks, Monitoring, S3 File Operations, Language Management, Service Providers Management, Cron Jobs, Enterprise Features, and Merged Plan Management APIs with integrated tiers and frequencies.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49791949",
+		"_collection_link": "https://mahesh-khairnar-448579.postman.co/workspace/Mahesh-Khairnar's-Workspace~d1a7a374-58b3-425f-8642-9e0684d3049e/collection/49791949-77a2088f-4ad1-4711-927b-f2fc0cd6d6a4?action=share&source=collection_link&creator=49791949"
+	},
+	"item": [
+		{
+			"name": "Health & Monitoring",
+			"item": [
+				{
+					"name": "Basic Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/health/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health",
+								""
+							]
+						},
+						"description": "Simple health check endpoint to verify service is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Detailed Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/health/detailed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health",
+								"detailed"
+							]
+						},
+						"description": "Comprehensive health check including database and external service status"
+					},
+					"response": []
+				},
+				{
+					"name": "Readiness Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/health/ready",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health",
+								"ready"
+							]
+						},
+						"description": "Kubernetes readiness probe endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "Liveness Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/health/live",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health",
+								"live"
+							]
+						},
+						"description": "Kubernetes liveness probe endpoint"
+					},
+					"response": []
+				},
+				{
+					"name": "Prometheus Metrics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/metrics/metrics",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"metrics",
+								"metrics"
+							]
+						},
+						"description": "Get Prometheus metrics in text format for monitoring"
+					},
+					"response": []
+				},
+				{
+					"name": "Application Metrics (JSON)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/metrics/metrics/json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"metrics",
+								"metrics",
+								"json"
+							]
+						},
+						"description": "Get application metrics in JSON format"
+					},
+					"response": []
+				},
+				{
+					"name": "Metrics Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/metrics/metrics/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"metrics",
+								"metrics",
+								"health"
+							]
+						},
+						"description": "Check if metrics collection is working properly"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check and monitoring endpoints"
+		},
+		{
+			"name": "External Auth (Sadad)",
+			"item": [
+				{
+					"name": "Sadad Login",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Pre-request variable check:');",
+									"console.log('base_url:', pm.collectionVariables.get('base_url'));",
+									"console.log('cellnumber: 11213182');",
+									"console.log('password: SadadPass@123@');"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log('Response status code:', pm.response.code);",
+									"console.log('Response body:', pm.response.text());",
+									"",
+									"// Debug: Log all response headers",
+									"console.log('Response headers:', pm.response.headers.toObject());",
+									"",
+									"if (pm.response.code === 201) {",
+									"    try {",
+									"        const response = pm.response.json();",
+									"        console.log('Parsed response:', JSON.stringify(response, null, 2));",
+									"        ",
+									"        // Debug: Log response structure",
+									"        console.log('Response has data?', !!response.data);",
+									"        console.log('Response data structure:', response.data ? Object.keys(response.data) : 'No data field');",
+									"        ",
+									"        // Check if response has data field (successful response)",
+									"        if (response.data && response.data.token && response.data.merchant_id) {",
+									"            // Store token and user data for all API calls",
+									"            pm.collectionVariables.set('token', response.data.token);",
+									"            pm.collectionVariables.set('merchant_id', response.data.merchant_id);",
+									"            pm.collectionVariables.set('userid', response.data.merchant_id);",
+									"            pm.collectionVariables.set('name', response.data.name);",
+									"            pm.collectionVariables.set('cell_number', response.data.cell_number);",
+									"            pm.collectionVariables.set('role_id', response.data.role_id);",
+									"            ",
+									"            console.log('Sadad login successful!');",
+									"            console.log('Token set:', response.data.token);",
+									"            console.log('Merchant ID set:', response.data.merchant_id);",
+									"            console.log('User ID set:', response.data.merchant_id);",
+									"            console.log('Name set:', response.data.name);",
+									"            console.log('Cell Number set:', response.data.cell_number);",
+									"            console.log('Role ID set:', response.data.role_id);",
+									"            ",
+									"            // Show all available variables",
+									"            console.log('All collection variables:');",
+									"            console.log('token:', pm.collectionVariables.get('token'));",
+									"            console.log('merchant_id:', pm.collectionVariables.get('merchant_id'));",
+									"            console.log('userid:', pm.collectionVariables.get('userid'));",
+									"            console.log('name:', pm.collectionVariables.get('name'));",
+									"        } else {",
+									"            console.log('Login failed - Invalid response structure:', response);",
+									"            console.log('Expected: response.data.token and response.data.merchant_id');",
+									"        }",
+									"    } catch (error) {",
+									"        console.log('Error parsing response:', error);",
+									"        console.log('Raw response text:', pm.response.text());",
+									"    }",
+									"} else {",
+									"    console.log('Login failed with status code:', pm.response.code);",
+									"    console.log('Response:', pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cellnumber\": \"11213182\",\n    \"password\": \"SadadPass@123@\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/ext-auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ext-auth",
+								"login"
+							]
+						},
+						"description": "Sadad v6 login endpoint. Only available when AUTH_PROVIDER='sadad'."
+					},
+					"response": []
+				},
+				{
+					"name": "Sadad Verify",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Pre-request variable check:');",
+									"console.log('token:', pm.collectionVariables.get('token'));",
+									"console.log('userid:', pm.collectionVariables.get('userid'));",
+									"console.log('merchant_id:', pm.collectionVariables.get('merchant_id'));",
+									"console.log('base_url:', pm.collectionVariables.get('base_url'));",
+									"",
+									"// Check if required variables are set",
+									"if (!pm.collectionVariables.get('token')) {",
+									"    console.log('WARNING: token is not set! Make sure to run Sadad Login first.');",
+									"}",
+									"if (!pm.collectionVariables.get('userid')) {",
+									"    console.log('WARNING: userid is not set! Make sure to run Sadad Login first.');",
+									"}",
+									"",
+									"// Log the request body for debugging",
+									"console.log('Request body will include is_sadad_subscription_recurring field');",
+									"console.log('Default value: true (recurring enabled)');",
+									"console.log('To test with false, manually change the request body');"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log('Response status code:', pm.response.code);",
+									"console.log('Response body:', pm.response.text());",
+									"",
+									"// Debug: Log all response headers",
+									"console.log('Response headers:', pm.response.headers.toObject());",
+									"",
+									"if (pm.response.code === 201) {",
+									"    try {",
+									"        const response = pm.response.json();",
+									"        console.log('Parsed response:', JSON.stringify(response, null, 2));",
+									"        ",
+									"        // Debug: Log response structure",
+									"        console.log('Response has data?', !!response.data);",
+									"        console.log('Response data structure:', response.data ? Object.keys(response.data) : 'No data field');",
+									"        ",
+									"        // Check if response has data field (successful response)",
+									"        if (response.data && response.data.token && response.data.merchant_id) {",
+									"            // Update the token and user data for all API calls",
+									"            pm.collectionVariables.set('token', response.data.token);",
+									"            pm.collectionVariables.set('merchant_id', response.data.merchant_id);",
+									"            pm.collectionVariables.set('userid', response.data.merchant_id);",
+									"            pm.collectionVariables.set('name', response.data.name);",
+									"            pm.collectionVariables.set('cell_number', response.data.cell_number);",
+									"            pm.collectionVariables.set('role_id', response.data.role_id);",
+									"            pm.collectionVariables.set('expires_at', response.data.expiresAt);",
+									"            pm.collectionVariables.set('permissions', JSON.stringify(response.data.permissions));",
+									"            pm.collectionVariables.set('is_mawedi_enable', response.data.is_mawedi_enable);",
+									"            pm.collectionVariables.set('is_sadad_subscription_recurring', response.data.is_sadad_subscription_recurring);",
+									"            ",
+									"            // Log the recurring subscription setting",
+									"            console.log('Recurring subscription setting:', response.data.is_sadad_subscription_recurring);",
+									"            ",
+									"            console.log('Sadad verify successful!');",
+									"            console.log('Token updated:', response.data.token);",
+									"            console.log('Merchant ID set:', response.data.merchant_id);",
+									"            console.log('Name set:', response.data.name);",
+									"            console.log('Expires at set:', response.data.expiresAt);",
+									"            console.log('Permissions set:', response.data.permissions);",
+									"            ",
+									"            // Test that variables are actually set",
+									"            console.log('Variable verification:');",
+									"            console.log('token:', pm.collectionVariables.get('token'));",
+									"            console.log('userid:', pm.collectionVariables.get('userid'));",
+									"            console.log('merchant_id:', pm.collectionVariables.get('merchant_id'));",
+									"            console.log('name:', pm.collectionVariables.get('name'));",
+									"            console.log('expires_at:', pm.collectionVariables.get('expires_at'));",
+									"        } else {",
+									"            console.log('Verification failed - Invalid response structure:', response);",
+									"            console.log('Expected: response.data.token and response.data.merchant_id');",
+									"        }",
+									"    } catch (error) {",
+									"        console.log('Error parsing response:', error);",
+									"        console.log('Raw response text:', pm.response.text());",
+									"    }",
+									"} else {",
+									"    console.log('Verification failed with status code:', pm.response.code);",
+									"    console.log('Response:', pm.response.text());",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"loginToken\": \"{{token}}\",\n    \"otp\": \"123456\",\n    \"userId\": {{userid}},\n    \"is_sadad_subscription_recurring\": true,\n    \"is_login_type\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/ext-auth/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ext-auth",
+								"verify"
+							]
+						},
+						"description": "Sadad v6 verify endpoint. Only available when AUTH_PROVIDER='sadad'. Includes is_sadad_subscription_recurring field to control recurring subscription settings and is_login_type field (1=merchant, 2=customer, 3=team)."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout (Sadad)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Authentication token"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/ext-auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ext-auth",
+								"logout"
+							]
+						},
+						"description": "Sadad v6 logout endpoint. Invalidates the session token in the database. Only available when AUTH_PROVIDER='sadad'."
+					},
+					"response": []
+				},
+				{
+					"name": "Customer Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log('Response status code:', pm.response.code);",
+									"console.log('Response body:', pm.response.text());",
+									"",
+									"if (pm.response.code === 201) {",
+									"    try {",
+									"        const response = pm.response.json();",
+									"        console.log('Parsed response:', JSON.stringify(response, null, 2));",
+									"        ",
+									"        if (response.data && response.data.token && response.data.customer_id) {",
+									"            pm.collectionVariables.set('customer_token', response.data.token);",
+									"            pm.collectionVariables.set('customer_id', response.data.customer_id);",
+									"            pm.collectionVariables.set('customer_name', response.data.customer_name);",
+									"            pm.collectionVariables.set('customer_cell_number', response.data.cell_number);",
+									"            pm.collectionVariables.set('customer_role_id', response.data.role_id);",
+									"            ",
+									"            console.log('Customer login successful!');",
+									"            console.log('Token saved:', response.data.token);",
+									"            console.log('Customer ID:', response.data.customer_id);",
+									"        } else {",
+									"            console.log('Customer login failed - Invalid response structure');",
+									"        }",
+									"    } catch (error) {",
+									"        console.log('Error parsing response:', error);",
+									"    }",
+									"} else {",
+									"    console.log('Customer login failed with status code:', pm.response.code);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cellnumber\": \"12213182\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/ext-auth/customer/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ext-auth",
+								"customer",
+								"login"
+							]
+						},
+						"description": "Customer login endpoint using local database authentication. Authenticates customer from sadad_customers table based on mobile number."
+					},
+					"response": []
+				},
+				{
+					"name": "Customer Verify",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log('Response status code:', pm.response.code);",
+									"console.log('Response body:', pm.response.text());",
+									"",
+									"if (pm.response.code === 201) {",
+									"    try {",
+									"        const response = pm.response.json();",
+									"        console.log('Parsed response:', JSON.stringify(response, null, 2));",
+									"        ",
+									"        if (response.data && response.data.token && response.data.customer_id) {",
+									"            pm.collectionVariables.set('customer_token', response.data.token);",
+									"            pm.collectionVariables.set('customer_id', response.data.customer_id);",
+									"            pm.collectionVariables.set('customer_name', response.data.customer_name);",
+									"            pm.collectionVariables.set('customer_cell_number', response.data.cell_number);",
+									"            pm.collectionVariables.set('customer_role_id', response.data.role_id);",
+									"            pm.collectionVariables.set('customer_is_sadad_subscription_recurring', response.data.is_sadad_subscription_recurring);",
+									"            pm.collectionVariables.set('customer_last_login_at', response.data.last_login_at);",
+									"            pm.collectionVariables.set('customer_permissions', JSON.stringify(response.data.permissions));",
+									"            ",
+									"            console.log('Customer verification successful!');",
+									"            console.log('Token saved:', response.data.token);",
+									"            console.log('Customer ID:', response.data.customer_id);",
+									"            console.log('Permissions:', response.data.permissions);",
+									"        } else {",
+									"            console.log('Customer verification failed - Invalid response structure');",
+									"        }",
+									"    } catch (error) {",
+									"        console.log('Error parsing response:', error);",
+									"    }",
+									"} else {",
+									"    console.log('Customer verification failed with status code:', pm.response.code);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"loginToken\": \"{{customer_token}}\",\n    \"otp\": \"123456\",\n    \"customerId\": \"{{customer_id}}\",\n    \"is_sadad_subscription_recurring\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/ext-auth/customer/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ext-auth",
+								"customer",
+								"verify"
+							]
+						},
+						"description": "Customer verify endpoint using local database authentication. Verifies OTP and returns session token with role_id=2 for customer. Any OTP works as per requirements."
+					},
+					"response": []
+				}
+			],
+			"description": "External authentication endpoints for Sadad v6 integration. Only available when AUTH_PROVIDER='sadad'."
+		},
+		{
+			"name": "Local Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"1234567890\",\n  \"country_code\": \"+1\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user account with email, password, and other details"
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "deviceid",
+								"value": "{{deviceid}}",
+								"description": "Optional device ID for token caching"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"user\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticate user with email/phone and password"
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refresh_token\": \"{{token}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/refresh-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"refresh-token"
+							]
+						},
+						"description": "Get a new access token using refresh token"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout (Local Auth)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Authentication token"
+							},
+							{
+								"key": "deviceid",
+								"value": "{{deviceid}}",
+								"description": "Optional device ID for token cleanup"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Logout user and invalidate tokens. Works with both local and external auth tokens."
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/forgot-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"forgot-password"
+							]
+						},
+						"description": "Send password reset email to user"
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"{{reset_token}}\",\n  \"new_password\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/reset-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"reset-password"
+							]
+						},
+						"description": "Reset user password using reset token"
+					},
+					"response": []
+				}
+			],
+			"description": "Local authentication endpoints for user registration, login, logout, and password management."
+		},
+		{
+			"name": "S3 File Operations",
+			"item": [
+				{
+					"name": "Upload File",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"description": "File to upload to S3",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/s3/upload?s3_key=uploads/test-file.txt&content_type=text/plain",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"upload"
+							],
+							"query": [
+								{
+									"key": "s3_key",
+									"value": "uploads/test-file.txt",
+									"description": "S3 object key (file path in bucket)"
+								},
+								{
+									"key": "content_type",
+									"value": "text/plain",
+									"description": "MIME type of the file (optional)"
+								}
+							]
+						},
+						"description": "Upload a file to S3 bucket. Select a file in the Body tab."
+					},
+					"response": []
+				},
+				{
+					"name": "Download File",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/s3/download/uploads/test-file.txt?local_path=/tmp/downloaded-file.txt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"download",
+								"uploads",
+								"test-file.txt"
+							],
+							"query": [
+								{
+									"key": "local_path",
+									"value": "/tmp/downloaded-file.txt",
+									"description": "Local path to save the file (optional)"
+								}
+							]
+						},
+						"description": "Download a file from S3 bucket to local storage"
+					},
+					"response": []
+				},
+				{
+					"name": "Get File Object",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/s3/file/uploads/test-file.txt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"file",
+								"uploads",
+								"test-file.txt"
+							]
+						},
+						"description": "Get file object and metadata from S3"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete File",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/s3/file/uploads/test-file.txt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"file",
+								"uploads",
+								"test-file.txt"
+							]
+						},
+						"description": "Delete a file from S3 bucket"
+					},
+					"response": []
+				},
+				{
+					"name": "List Files",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/s3/list?prefix=uploads/&max_keys=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"list"
+							],
+							"query": [
+								{
+									"key": "prefix",
+									"value": "uploads/",
+									"description": "S3 key prefix to filter files (optional)"
+								},
+								{
+									"key": "max_keys",
+									"value": "100",
+									"description": "Maximum number of keys to return (default: 1000)"
+								}
+							]
+						},
+						"description": "List files in S3 bucket with optional filtering"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Presigned URL",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/s3/presigned-url/uploads/test-file.txt?expiration=3600",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"s3",
+								"presigned-url",
+								"uploads",
+								"test-file.txt"
+							],
+							"query": [
+								{
+									"key": "expiration",
+									"value": "3600",
+									"description": "URL expiration time in seconds (default: 3600)"
+								}
+							]
+						},
+						"description": "Generate a presigned URL for secure file access"
+					},
+					"response": []
+				}
+			],
+			"description": "S3 file operations for upload, download, delete, list, and presigned URL generation"
+		},
+		{
+			"name": "Cron Jobs Management",
+			"item": [
+				{
+					"name": "Get All Cron Jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/jobs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"jobs"
+							]
+						},
+						"description": "Get list of all scheduled cron jobs"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cron Job by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/jobs/cleanup_logs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"jobs",
+								"cleanup_logs"
+							]
+						},
+						"description": "Get details of a specific cron job"
+					},
+					"response": []
+				},
+				{
+					"name": "Pause Cron Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/jobs/cleanup_logs/pause",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"jobs",
+								"cleanup_logs",
+								"pause"
+							]
+						},
+						"description": "Pause a specific cron job"
+					},
+					"response": []
+				},
+				{
+					"name": "Resume Cron Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/jobs/cleanup_logs/resume",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"jobs",
+								"cleanup_logs",
+								"resume"
+							]
+						},
+						"description": "Resume a specific cron job"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Cron Job",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/jobs/cleanup_logs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"jobs",
+								"cleanup_logs"
+							]
+						},
+						"description": "Remove a specific cron job"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Scheduler Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cron/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cron",
+								"status"
+							]
+						},
+						"description": "Get scheduler status information"
+					},
+					"response": []
+				}
+			],
+			"description": "Cron job management endpoints for scheduled tasks"
+		},
+		{
+			"name": "Example API",
+			"item": [
+				{
+					"name": "Get Examples",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/examples/examples?page=1&per_page=10&search=test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "search",
+									"value": "test",
+									"description": "Search term"
+								}
+							]
+						},
+						"description": "Get list of examples with pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Example by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/examples/examples/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"1"
+							]
+						},
+						"description": "Get a single example by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Example",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test Example\",\n    \"description\": \"This is a test example\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/examples/examples",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples"
+							]
+						},
+						"description": "Create a new example"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Example",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Test Example\",\n    \"description\": \"This is an updated test example\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/examples/examples/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"1"
+							]
+						},
+						"description": "Update an existing example"
+					},
+					"response": []
+				},
+				{
+					"name": "Partial Update Example",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"This is a partially updated test example\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/examples/examples/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"1"
+							]
+						},
+						"description": "Partially update an existing example"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Example",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/examples/examples/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"1"
+							]
+						},
+						"description": "Delete an existing example"
+					},
+					"response": []
+				},
+				{
+					"name": "Custom Response Example",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/examples/examples/custom/response",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"custom",
+								"response"
+							]
+						},
+						"description": "Example of custom response creation"
+					},
+					"response": []
+				},
+				{
+					"name": "Paginated Response Example",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/examples/examples/paginated?page=1&per_page=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"examples",
+								"examples",
+								"paginated"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "5",
+									"description": "Items per page"
+								}
+							]
+						},
+						"description": "Example of paginated response creation"
+					},
+					"response": []
+				}
+			],
+			"description": "Example API endpoints demonstrating standardized response system"
+		},
+		{
+			"name": "Audit Logs",
+			"item": [
+				{
+					"name": "Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/audit/logs?page=1&per_page=20&sort_by=created_at&sort_order=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"audit",
+								"logs"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "20",
+									"description": "Items per page"
+								},
+								{
+									"key": "actor_user_id",
+									"value": "",
+									"description": "Filter by actor user ID",
+									"disabled": true
+								},
+								{
+									"key": "action",
+									"value": "",
+									"description": "Filter by action type",
+									"disabled": true
+								},
+								{
+									"key": "entity_type",
+									"value": "",
+									"description": "Filter by entity type",
+									"disabled": true
+								},
+								{
+									"key": "entity_id",
+									"value": "",
+									"description": "Filter by entity ID",
+									"disabled": true
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter by start date",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter by end date",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search term",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at",
+									"description": "Sort field"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc",
+									"description": "Sort order"
+								}
+							]
+						},
+						"description": "Get paginated list of audit logs with filtering and sorting options"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Audit Log by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/audit/logs/{{audit_log_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"audit",
+								"logs",
+								"{{audit_log_id}}"
+							]
+						},
+						"description": "Get a specific audit log by its ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Audit logging endpoints for system monitoring, compliance, and security tracking"
+		},
+		{
+			"name": "Base Framework - ACL & Audit",
+			"item": [
+				{
+					"name": "Get User Permissions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/permissions/me/permissions?merchant_id={{merchant_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"permissions",
+								"me",
+								"permissions"
+							],
+							"query": [
+								{
+									"key": "merchant_id",
+									"value": "{{merchant_id}}"
+								}
+							]
+						},
+						"description": "Get all permissions for the current user (merchant) from external auth"
+					},
+					"response": []
+				},
+				{
+					"name": "Check Specific Permission",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/permissions/me/permissions/check?permission=user.read&merchant_id={{merchant_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"permissions",
+								"me",
+								"permissions",
+								"check"
+							],
+							"query": [
+								{
+									"key": "permission",
+									"value": "user.read"
+								},
+								{
+									"key": "merchant_id",
+									"value": "{{merchant_id}}"
+								}
+							]
+						},
+						"description": "Check if user has a specific permission"
+					},
+					"response": []
+				},
+				{
+					"name": "Run Audit Cleanup (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/audit/retention/cleanup?retention_days=90",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"audit",
+								"retention",
+								"cleanup"
+							],
+							"query": [
+								{
+									"key": "retention_days",
+									"value": "90"
+								}
+							]
+						},
+						"description": "Manually trigger audit log cleanup and archival (admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Retention Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/audit/retention/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"audit",
+								"retention",
+								"stats"
+							]
+						},
+						"description": "Get audit log retention statistics and S3 archival status"
+					},
+					"response": []
+				},
+				{
+					"name": "Restore from Archive (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/audit/retention/restore?date=2024-01-15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"audit",
+								"retention",
+								"restore"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "2024-01-15"
+								}
+							]
+						},
+						"description": "Restore audit logs from S3 archive (admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Merchant Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/merchants/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchants",
+								"me"
+							]
+						},
+						"description": "Test ACL protected endpoint (requires merchant.read permission)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Merchant Permissions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/merchants/me/permissions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchants",
+								"me",
+								"permissions"
+							]
+						},
+						"description": "Get merchant permissions from external auth claims"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Merchant Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/merchants/me/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchants",
+								"me",
+								"status"
+							]
+						},
+						"description": "Get merchant status and session information"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Audit Logging",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Merchant Name\",\n    \"login_type\": \"merchant\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/merchants/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchants",
+								"me"
+							]
+						},
+						"description": "Test audit logging with field capture decorators"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Merchant Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/merchant-data/data?limit=10&offset=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchant-data",
+								"data"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Get merchant data (automatically scoped to current merchant)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Merchant Data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test Data\",\n    \"description\": \"Test merchant data\",\n    \"data_type\": \"test\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/merchant-data/data",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchant-data",
+								"data"
+							]
+						},
+						"description": "Create merchant data (automatically adds merchant_id)"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Merchant Data Isolation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/merchant-data/data/validate-access/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"merchant-data",
+								"data",
+								"validate-access",
+								"999"
+							]
+						},
+						"description": "Test merchant data isolation (should deny access to other merchant's data)"
+					},
+					"response": []
+				}
+			],
+			"description": "Base Framework endpoints for ACL, Audit, and Permissions management"
+		},
+		{
+			"name": "Language Management",
+			"item": [
+				{
+					"name": "Get Supported Languages",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/language/supported",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"language",
+								"supported"
+							]
+						},
+						"description": "Get list of supported languages"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current Language",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/language/current",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"language",
+								"current"
+							]
+						},
+						"description": "Get current language setting"
+					},
+					"response": []
+				},
+				{
+					"name": "Detect Language",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/language/detect?text=Hello World",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"language",
+								"detect"
+							],
+							"query": [
+								{
+									"key": "text",
+									"value": "Hello World",
+									"description": "Text to detect language for"
+								}
+							]
+						},
+						"description": "Detect language of provided text"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Translation",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/language/test/welcome_message",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"language",
+								"test",
+								"welcome_message"
+							]
+						},
+						"description": "Test translation for a specific message key"
+					},
+					"response": []
+				},
+				{
+					"name": "Language Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/language/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"language",
+								"health"
+							]
+						},
+						"description": "Check language service health"
+					},
+					"response": []
+				}
+			],
+			"description": "Language management and translation endpoints"
+		},
+		{
+			"name": "Service Providers Management",
+			"item": [
+				{
+					"name": "Get Service Providers Health",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"health"
+							]
+						},
+						"description": "Get health status of all service providers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service Providers Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"status"
+							]
+						},
+						"description": "Get detailed status of all service providers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service Providers Metrics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/metrics",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"metrics"
+							]
+						},
+						"description": "Get metrics for all service providers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Available Providers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/available",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"available"
+							]
+						},
+						"description": "Get list of available service providers"
+					},
+					"response": []
+				},
+				{
+					"name": "Switch Service Provider",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"provider_name\": \"primary\",\n    \"service_type\": \"payment\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/service-providers/switch",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"switch"
+							]
+						},
+						"description": "Switch to a different service provider"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Provider Types",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"types"
+							]
+						},
+						"description": "Get list of available provider types"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Provider Health",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/primary/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"primary",
+								"health"
+							]
+						},
+						"description": "Get health status of a specific provider"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Provider Metrics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/primary/metrics",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"primary",
+								"metrics"
+							]
+						},
+						"description": "Get metrics for a specific provider"
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Metrics",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service-providers/reset-metrics",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service-providers",
+								"reset-metrics"
+							]
+						},
+						"description": "Reset metrics for all service providers"
+					},
+					"response": []
+				}
+			],
+			"description": "Service providers management and monitoring endpoints"
+		},
+		{
+			"name": "Plan Management (Merged API)",
+			"item": [
+				{
+					"name": "Get Public Plan by Link (Guest Access)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/public/{{public_link}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"public",
+								"{{public_link}}"
+							]
+						},
+						"description": "Get plan information by public link without authentication. Only returns active plans with merchant information. This endpoint is accessible without any authentication token."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Plan with Tiers and Frequencies (Active)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Create Plan with Tiers and Frequencies - Pre-request variable check:');",
+									"console.log('token:', pm.collectionVariables.get('token'));",
+									"console.log('merchant_id:', pm.collectionVariables.get('merchant_id'));",
+									"console.log('userid:', pm.collectionVariables.get('userid'));",
+									"console.log('name:', pm.collectionVariables.get('name'));",
+									"console.log('expires_at:', pm.collectionVariables.get('expires_at'));",
+									"console.log('permissions:', pm.collectionVariables.get('permissions'));",
+									"",
+									"if (!pm.collectionVariables.get('token')) {",
+									"    console.log('WARNING: token is not set! Make sure to run Sadad Login and Sadad Verify first.');",
+									"} else {",
+									"    console.log('token is available for authentication');",
+									"    console.log('You can use {{token}}, {{merchant_id}}, {{userid}}, {{name}} in your requests');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"billing_type\": \"auto-debit\",\n    \"auto_renewal\": true,\n    \"single_subscription\": true,\n    \"plan_code\": \"PLAN_ID_8584\",\n    \"name\": \"Basic Subscription Plan\",\n    \"description\": \"A basic subscription plan with essential features\",\n    \"currency\": \"QAR\",\n    \"plan_status\": 1,\n    \"tiers\": [\n        {\n            \"name\": \"Premium Limited Tier\",\n            \"description\": \"Limited time special offer\",\n            \"setup_fee\": 99.99,\n            \"trial_days\": 14,\n            \"sort_order\": 1,\n            \"set_tags\": \"premium,limited\",\n            \"limited_availabilty\": true,\n            \"max_subscribers\": 100,\n            \"expiry_date\": \"2025-12-31T23:59:59Z\",\n            \"frequencies\": [\n                {\n                    \"frequency\": \"Month\",\n                    \"price\": 100,\n                    \"add_discounted_price\": \"10%\",\n                    \"discounted_price\": 90\n                },\n                {\n                    \"frequency\": \"Year\",\n                    \"price\": 100,\n                    \"add_discounted_price\": \"20%\",\n                    \"discounted_price\": 80\n                }\n            ]\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							]
+						},
+						"description": "Create a new subscription plan with tiers and frequencies in a single API call"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Plan as Draft",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"billing_type\": \"auto-debit\",\n    \"auto_renewal\": true,\n    \"single_subscription\": true,\n    \"plan_code\": \"PLAN_DRAFT_001\",\n    \"name\": \"Draft Subscription Plan\",\n    \"description\": \"A draft subscription plan for testing\",\n    \"currency\": \"QAR\",\n    \"plan_status\": 3,\n    \"tiers\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							]
+						},
+						"description": "Create a plan as draft (plan_status: 3) - can be saved without tiers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plan by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}"
+							]
+						},
+						"description": "Retrieve a specific plan by its ID including all related plan tiers and frequencies"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Plans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search term",
+									"disabled": true
+								},
+								{
+									"key": "merchant_id",
+									"value": "",
+									"description": "Filter by merchant ID",
+									"disabled": true
+								},
+								{
+									"key": "plan_status",
+									"value": "1",
+									"description": "Filter by plan status (1=active, 2=archived, 3=draft)",
+									"disabled": true
+								},
+								{
+									"key": "billing_type",
+									"value": "auto-debit",
+									"description": "Filter by billing type",
+									"disabled": true
+								},
+								{
+									"key": "currency",
+									"value": "QAR",
+									"description": "Filter by currency",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at",
+									"description": "Sort field",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "desc",
+									"description": "Sort order",
+									"disabled": true
+								},
+								{
+									"key": "include_tiers",
+									"value": "true",
+									"description": "Include tier information",
+									"disabled": true
+								},
+								{
+									"key": "include_frequencies",
+									"value": "true",
+									"description": "Include frequency information",
+									"disabled": true
+								},
+								{
+									"key": "plan_fields",
+									"value": "",
+									"description": "Comma-separated plan fields to include (e.g., 'id,name,plan_code,plan_status')",
+									"disabled": true
+								},
+								{
+									"key": "tier_fields",
+									"value": "",
+									"description": "Comma-separated tier fields to include (e.g., 'id,name,description,setup_fee')",
+									"disabled": true
+								},
+								{
+									"key": "frequency_fields",
+									"value": "",
+									"description": "Comma-separated frequency fields to include (e.g., 'id,frequency,price,discounted_price')",
+									"disabled": true
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "false",
+									"description": "Exclude audit fields (created_at, created_by, etc.)",
+									"disabled": true
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "false",
+									"description": "Exclude metadata fields (version, config_version, etc.)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieve a paginated list of plans with optional filtering, searching, and field selection for performance optimization"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans - Minimal Data (Performance Optimized)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=10&plan_fields=id,name,plan_code,plan_status&tier_fields=id,name,description&frequency_fields=id,frequency,price&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "plan_fields",
+									"value": "id,name,plan_code,plan_status",
+									"description": "Comma-separated plan fields to include"
+								},
+								{
+									"key": "tier_fields",
+									"value": "id,name,description",
+									"description": "Comma-separated tier fields to include"
+								},
+								{
+									"key": "frequency_fields",
+									"value": "id,frequency,price",
+									"description": "Comma-separated frequency fields to include"
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "true",
+									"description": "Exclude audit fields (created_at, created_by, etc.)"
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "true",
+									"description": "Exclude metadata fields (version, config_version, etc.)"
+								},
+								{
+									"key": "include_tiers",
+									"value": "true",
+									"description": "Include tier information"
+								},
+								{
+									"key": "include_frequencies",
+									"value": "true",
+									"description": "Include frequency information"
+								}
+							]
+						},
+						"description": "Get plans with minimal data for maximum performance - perfect for large datasets (10k+ records). Reduces response size by ~68%. Note: Use per_page=10 for optimal performance with field selection."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans - Basic Info Only (Fastest)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=50&plan_fields=id,name,plan_code,plan_status&include_tiers=false&include_frequencies=false&exclude_audit_fields=true&exclude_metadata=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"description": "Items per page"
+								},
+								{
+									"key": "plan_fields",
+									"value": "id,name,plan_code,plan_status",
+									"description": "Comma-separated plan fields to include"
+								},
+								{
+									"key": "include_tiers",
+									"value": "false",
+									"description": "Include tier information"
+								},
+								{
+									"key": "include_frequencies",
+									"value": "false",
+									"description": "Include frequency information"
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "true",
+									"description": "Exclude audit fields (created_at, created_by, etc.)"
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "true",
+									"description": "Exclude metadata fields (version, config_version, etc.)"
+								}
+							]
+						},
+						"description": "Get only basic plan information - fastest response for large datasets. Excludes tiers, frequencies, and audit data."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans - Pricing Info Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=10&plan_fields=id,name,plan_code&tier_fields=id,name&frequency_fields=id,frequency,price,discounted_price&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "plan_fields",
+									"value": "id,name,plan_code",
+									"description": "Comma-separated plan fields to include"
+								},
+								{
+									"key": "tier_fields",
+									"value": "id,name",
+									"description": "Comma-separated tier fields to include"
+								},
+								{
+									"key": "frequency_fields",
+									"value": "id,frequency,price,discounted_price",
+									"description": "Comma-separated frequency fields to include"
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "true",
+									"description": "Exclude audit fields (created_at, created_by, etc.)"
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "true",
+									"description": "Exclude metadata fields (version, config_version, etc.)"
+								},
+								{
+									"key": "include_tiers",
+									"value": "true",
+									"description": "Include tier information"
+								},
+								{
+									"key": "include_frequencies",
+									"value": "true",
+									"description": "Include frequency information"
+								}
+							]
+						},
+						"description": "Get plans with only pricing information - perfect for pricing displays and calculations."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans - Clean Data (No Audit Fields)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=10&exclude_audit_fields=true&exclude_metadata=true&include_tiers=true&include_frequencies=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "true",
+									"description": "Exclude audit fields (created_at, created_by, etc.)"
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "true",
+									"description": "Exclude metadata fields (version, config_version, etc.)"
+								},
+								{
+									"key": "include_tiers",
+									"value": "true",
+									"description": "Include tier information"
+								},
+								{
+									"key": "include_frequencies",
+									"value": "true",
+									"description": "Include frequency information"
+								}
+							]
+						},
+						"description": "Get plans with clean data - excludes all audit and metadata fields for cleaner responses."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans with Advanced Filtering (POST)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Get Plans with Advanced Filtering (POST) - Pre-request token check:');",
+									"console.log('token:', pm.collectionVariables.get('token'));",
+									"",
+									"if (!pm.collectionVariables.get('token')) {",
+									"    console.log('WARNING: token is not set! Make sure to run Sadad Login and Sadad Verify first.');",
+									"} else {",
+									"    console.log('token is available for authentication');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"page\": 1,\n    \"per_page\": 10,\n    \"search\": \"premium\",\n    \"merchant_id\": null,\n    \"plan_status\": \"active\",\n    \"billing_type\": \"auto-debit\",\n    \"currency\": \"QAR\",\n    \"sort_by\": \"created_at\",\n    \"sort_order\": \"desc\",\n    \"filter_options\": {\n        \"include_columns\": [\"name\", \"status\", \"tier_name\", \"frequency\", \"price\"],\n        \"include_tiers\": true,\n        \"include_frequencies\": true,\n        \"tier_columns\": [\"name\", \"setup_fee\", \"trial_days\"],\n        \"frequency_columns\": [\"frequency\", \"price\", \"discounted_price\"]\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"filter"
+							]
+						},
+						"description": "Get plans with advanced filtering and column selection for performance optimization"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans - Performance Optimized (Minimal Data)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Get Plans - Performance Optimized (Minimal Data) - Pre-request token check:');",
+									"console.log('token:', pm.collectionVariables.get('token'));",
+									"",
+									"if (!pm.collectionVariables.get('token')) {",
+									"    console.log('WARNING: token is not set! Make sure to run Sadad Login and Sadad Verify first.');",
+									"} else {",
+									"    console.log('token is available for authentication');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans?page=1&per_page=20&include_tiers=false&include_frequencies=false",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "20"
+								},
+								{
+									"key": "include_tiers",
+									"value": "false"
+								},
+								{
+									"key": "include_frequencies",
+									"value": "false"
+								}
+							]
+						},
+						"description": "Get plans with minimal data for performance - excludes tiers and frequencies for faster response"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan with Tiers and Frequencies",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log('Update Plan with Tiers and Frequencies - Pre-request token check:');",
+									"console.log('token:', pm.collectionVariables.get('token'));",
+									"console.log('plan_id:', pm.collectionVariables.get('plan_id'));",
+									"",
+									"if (!pm.collectionVariables.get('token')) {",
+									"    console.log('WARNING: token is not set! Make sure to run Sadad Login and Sadad Verify first.');",
+									"} else {",
+									"    console.log('token is available for authentication');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Basic Subscription Plan\",\n    \"description\": \"An updated basic subscription plan with enhanced features\",\n    \"currency\": \"QAR\",\n    \"is_archived\": false,\n    \"plan_status\": \"active\",\n    \"billing_type\": \"auto-debit\",\n    \"auto_renewal\": true,\n    \"single_subscription\": true,\n    \"tiers\": [\n        {\n            \"id\": \"{{tier_id}}\",\n            \"name\": \"Updated Premium Limited Tier\",\n            \"description\": \"Updated limited time special offer\",\n            \"setup_fee\": 149.99,\n            \"trial_days\": 21,\n            \"sort_order\": 1,\n            \"set_tags\": \"premium,limited,updated\",\n            \"limited_availabilty\": true,\n            \"max_subscribers\": 150,\n            \"expiry_date\": \"2025-12-31T23:59:59Z\",\n            \"frequencies\": [\n                {\n                    \"id\": \"{{frequency_id}}\",\n                    \"frequency\": \"Month\",\n                    \"price\": 150,\n                    \"add_discounted_price\": \"15%\",\n                    \"discounted_price\": 127.5\n                },\n                {\n                    \"frequency\": \"Year\",\n                    \"price\": 150,\n                    \"add_discounted_price\": \"25%\",\n                    \"discounted_price\": 112.5\n                }\n            ]\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}"
+							]
+						},
+						"description": "Update an existing plan with tiers and frequencies in a single API call"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Plan",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}"
+							]
+						},
+						"description": "Soft delete a plan and all its related plan tiers and frequencies"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan Status - Active",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plan_status\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}",
+								"status"
+							]
+						},
+						"description": "Update plan status to Active (1=active, 2=archived, 3=draft)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan Status - Draft",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plan_status\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}",
+								"status"
+							]
+						},
+						"description": "Update plan status to Draft (1=active, 2=archived, 3=draft)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan Status - Archived",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plan_status\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}",
+								"status"
+							]
+						},
+						"description": "Update plan status to Archived (1=active, 2=archived, 3=draft)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Plan Archive Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"is_archived\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/plans/{{plan_id}}/archive",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"{{plan_id}}",
+								"archive"
+							]
+						},
+						"description": "Update plan archive status"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans for Dropdown",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/dropdown?page=1&per_page=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"dropdown"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by plan name or plan code",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "per_page",
+									"value": "50",
+									"description": "Items per page (max 100 for dropdown)"
+								}
+							]
+						},
+						"description": "Get active, non-archived plans for dropdown selection with search and pagination support. Returns plans in format: {id: 'uuid', data: 'Plan Name - PLAN_CODE'}"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans for Dropdown - Search Example",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/dropdown?search=basic&page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"dropdown"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "basic",
+									"description": "Search by plan name or plan code"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page (max 100 for dropdown)"
+								}
+							]
+						},
+						"description": "Example: Search for plans containing 'basic' in name or code with pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans for Dropdown - Large Dataset Example",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/plans/dropdown?page=2&per_page=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"plans",
+								"dropdown"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "per_page",
+									"value": "100",
+									"description": "Items per page (max 100 for dropdown)"
+								}
+							]
+						},
+						"description": "Example: Lazy loading for large datasets - get page 2 with maximum items per page"
+					},
+					"response": []
+				}
+			],
+			"description": "Merged Plan Management API - Create, read, update, and delete plans with integrated tiers and frequencies in single API calls. Includes advanced filtering, performance optimization options, enhanced dropdown API with search and lazy loading support for large datasets (10k+ plans), and comprehensive field selection for optimal performance with minimal data transfer.\n\n## Field Selection Parameters:\n- **plan_fields**: Comma-separated plan fields (id, name, plan_code, plan_status, description, currency, billing_type, etc.)\n- **tier_fields**: Comma-separated tier fields (id, name, description, setup_fee, trial_days, etc.)\n- **frequency_fields**: Comma-separated frequency fields (id, frequency, price, discounted_price, etc.)\n- **exclude_audit_fields**: Remove audit fields (created_at, created_by, deleted_at, etc.)\n- **exclude_metadata**: Remove metadata fields (version, config_version, status)\n\n## Performance Examples:\n- **Minimal Data**: 68% response size reduction for large datasets\n- **Basic Info Only**: Fastest response for simple listings\n- **Pricing Info Only**: Perfect for pricing displays\n- **Clean Data**: No audit/metadata fields for cleaner responses"
+		},
+		{
+			"name": "Subscription Management (Merged API)",
+			"item": [
+				{
+					"name": "Get Public Subscription by Link (Guest Access)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/plan/{{public_link}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"plan",
+								"{{public_link}}"
+							]
+						},
+						"description": "Get subscription information by public link without authentication. Only returns active subscriptions with merchant information. This endpoint is accessible without any authentication token."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Subscription with Customer and Subscription History",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_details\": {\n        \"name\": \"Lars Pace\",\n        \"cell_number\": \"09417392977\",\n        \"email\": \"vohexefy@mailinator.com\",\n        \"id\": \"ad18322e-8979-4a5b-aced-0e2fdf6cfdb3\"\n    },\n    \"plan_code\": \"plan-YgOPcE260GA6\",\n    \"subscription_code\": \"sub-cNDSXLvmDQPi\",\n    \"subscription_type\": \"3\",\n    \"tier_id\": \"30e24a80-eb28-4870-bbcd-e6baa10635ca\",\n    \"currency\": \"QAR\",\n    \"frequency\": \"yearly\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/subscriptions/subscribe-customer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"subscribe-customer"
+							]
+						},
+						"description": "Create a new subscription with Customer and Subscription History in a single API call"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Subscriptions (List)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions?page=1&per_page=10&search=get&plan_id=9602d0ef-5bd2-43dd-bfc3-60dde4bddd03&tier_id=12e7aaeb-0eea-4c91-a726-24a8629da74d&frequency_id=month&subscription_status=1&merchant_id=4628,4629",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "get"
+								},
+								{
+									"key": "plan_id",
+									"value": "9602d0ef-5bd2-43dd-bfc3-60dde4bddd03"
+								},
+								{
+									"key": "tier_id",
+									"value": "12e7aaeb-0eea-4c91-a726-24a8629da74d"
+								},
+								{
+									"key": "frequency_id",
+									"value": "month"
+								},
+								{
+									"key": "subscription_status",
+									"value": "1"
+								},
+								{
+									"key": "merchant_id",
+									"value": "4628,4629"
+								},
+								{
+									"key": "days",
+									"value": "30",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List subscriptions with optional filters: plan_id, tier_id, frequency_id, subscription_status, search, pagination. Requires Authorization header."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Subscription by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/{{subscription_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"{{subscription_id}}"
+							]
+						},
+						"description": "GET subscription by id."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Subscription History by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/history/{{subscription_id}}?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"history",
+								"{{subscription_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Retrieve the full billing and payment history for a specific subscription."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Merchants Dropdown",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/merchants",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"merchants"
+							]
+						},
+						"description": "Retrieve list of merchants for dropdown selection. Returns unique merchant_id and merchant_name pairs from subscriptions associated with the current user's phone number."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Plans Dropdown",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/plans?is_active=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"plans"
+							],
+							"query": [
+								{
+									"key": "is_active",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Retrieve list of unique plans for dropdown selection. Returns plan_id and plan_name pairs from subscriptions associated with the merchant."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Tiers Dropdown",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/tiers?plan_id=433892e2-5285-4f47-be41-ea45c4ff16eb&is_active=true&include_frequency=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"tiers"
+							],
+							"query": [
+								{
+									"key": "plan_id",
+									"value": "433892e2-5285-4f47-be41-ea45c4ff16eb",
+									"description": "Optional: Plan ID(s) to filter tiers. Can be single ID or comma-separated multiple IDs"
+								},
+								{
+									"key": "is_active",
+									"value": "true"
+								},
+								{
+									"key": "include_frequency",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Retrieve list of unique tiers for dropdown selection. Optionally filter by plan_id(s). Supports single plan ID or comma-separated multiple plan IDs. Returns tier_id and tier_name pairs from subscriptions."
+					},
+					"response": []
+				},
+				{
+					"name": "Pause/Resume Subscription (Pause or Resume)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"action\": \"resume\",\n  \"effective_date\": \"2025-10-29\",\n  \"is_pause_resume_type\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/subscriptions/pause-resume-subscription/{{subscription_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"pause-resume-subscription",
+								"{{subscription_id}}"
+							]
+						},
+						"description": "Pause or resume a subscription by ID. Provide action: 'pause' or 'resume', effective_date (YYYY-MM-DD) and is_pause_resume_type (e.g., 1=manual). Requires Authorization header."
+					},
+					"response": []
+				},
+				{
+					"name": "Process Subscription Actions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/actions/process",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"actions",
+								"process"
+							]
+						},
+						"description": "Trigger processing of pending subscription pause/resume actions. Uses GET and requires Authorization header."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Dashboard Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"dashboard"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Optional: Start date for custom date range (YYYY-MM-DD)",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Optional: End date for custom date range (YYYY-MM-DD)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieve comprehensive dashboard data including:\n- Summary metrics (Total Plans, Active Subscriptions, MRR, Churn Rate, ARPU)\n- Monthly revenue chart data (last 12 months)\n- Top 3 performing plans by revenue\n- Recent subscribers (last 5)\n\nRequires authentication. Returns data scoped to authenticated merchant."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Dashboard Metrics Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/dashboard/metrics?period=week",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"dashboard",
+								"metrics"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "week",
+									"description": "Trend period (week/month)"
+								}
+							]
+						},
+						"description": "Get only the summary metrics for dashboard cards:\n- Total Plans count with trend\n- Active Subscriptions count with trend\n- Monthly Recurring Revenue (MRR) with trend\n- Churn Rate percentage with trend\n- Average Revenue Per User (ARPU) with trend\n\nLightweight endpoint for quick metrics refresh without full dashboard data."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Dashboard Chart Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/subscriptions/dashboard/chart-data",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"dashboard",
+								"chart-data"
+							]
+						},
+						"description": "Get monthly revenue chart data for the last 12 months. Returns an array of monthly revenue data with month names and revenue amounts in QAR.\n\nUseful for rendering revenue trend charts without loading full dashboard data."
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Subscribe Customers (CSV Upload)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/subscriptions/subscribe-customers/bulk?mode_flag=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"subscriptions",
+								"subscribe-customers",
+								"bulk"
+							],
+							"query": [
+								{
+									"key": "mode_flag",
+									"value": "1",
+									"description": "Mode flag: 1 = validate only (no save), 2 = validate and save to database."
+								}
+							]
+						},
+						"description": "Upload a CSV file of customers to bulk subscribe them (multipart/form-data)."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Customer & Subscription",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer 27f0934c92ce583647aac71b45ab959a340169cbba7b461bf8147a34b2eeb9d7"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customer_details\": {\n        \"name\": \"Khantill Doe11\",\n        \"cell_number\": \"+8945239401\",\n        \"email\": \"joKhantillhn1.doe@e2xample.com\"\n  },\n  \"plan\": \"DRV131\",          \n  \"tier\": \"cc389bed-93b5-43ba-ae67-aa53f58e1409\",              \n  \"frequency\": \"monthly\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/subscriptions/subscribe-customer/56908066-c52e-44ef-a319-063b3edbb6d5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"subscriptions",
+								"subscribe-customer",
+								"56908066-c52e-44ef-a319-063b3edbb6d5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Subscription",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/subscriptions/cancle-subscription/0147727e-62e6-47a8-90f7-db9068aae343?instant_cancel=false",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"subscriptions",
+								"cancle-subscription",
+								"0147727e-62e6-47a8-90f7-db9068aae343"
+							],
+							"query": [
+								{
+									"key": "instant_cancel",
+									"value": "false"
+								}
+							]
+						},
+						"description": "Cancel a subscription by UUID. Uses Authorization and version headers. Query param: instant_cancel=false."
+					},
+					"response": []
+				}
+			],
+			"description": "Subscription Management APIs"
+		},
+		{
+			"name": "Wallet Management",
+			"item": [
+				{
+					"name": "Add Payment Card",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"card_number\": \"4111111111111111\",\n  \"cardholder_name\": \"John Doe\",\n  \"expiry_date\": \"12/25\",\n  \"cvv\": \"123\",\n  \"is_default\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/wallet",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet"
+							]
+						},
+						"description": "Add a new payment card to the user's wallet"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payment Cards",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/wallet?page=1&limit=10&status=active&card_type=visa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "status",
+									"value": "active",
+									"description": "Filter by card status (active, expired, inactive)"
+								},
+								{
+									"key": "card_type",
+									"value": "visa",
+									"description": "Filter by card type (visa, mastercard, amex, generic)"
+								}
+							]
+						},
+						"description": "Get all payment cards for the authenticated user with pagination and filtering"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payment Card by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/wallet/{{card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet",
+								"{{card_id}}"
+							]
+						},
+						"description": "Get details of a specific payment card"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Payment Card",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cardholder_name\": \"John Smith\",\n  \"expiry_date\": \"12/26\",\n  \"is_default\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/wallet/{{card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet",
+								"{{card_id}}"
+							]
+						},
+						"description": "Update details of a specific payment card"
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Payment Card",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/wallet/{{card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet",
+								"{{card_id}}"
+							]
+						},
+						"description": "Remove a payment card from the user's wallet"
+					},
+					"response": []
+				},
+				{
+					"name": "Set Default Payment Card",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/wallet/{{card_id}}/default",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"wallet",
+								"{{card_id}}",
+								"default"
+							]
+						},
+						"description": "Set a payment card as the default payment method"
+					},
+					"response": []
+				}
+			],
+			"description": "Wallet Management API - Add, retrieve, update, and remove payment cards from user's wallet. Includes card validation, type detection, and default card management."
+		},
+		{
+			"name": "Customer",
+			"item": [
+				{
+					"name": "List customer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customers?page=1&per_page=10&sort_by=name&sort_order=desc&status=all&plan_id=e69c743d-ea9d-49be-a43e-53e7797231a9&tier_id=30e24a80-eb28-4870-bbcd-e6baa10635ca",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "Lars",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "name"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc"
+								},
+								{
+									"key": "start_date",
+									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "all"
+								},
+								{
+									"key": "plan_id",
+									"value": "e69c743d-ea9d-49be-a43e-53e7797231a9"
+								},
+								{
+									"key": "tier_id",
+									"value": "30e24a80-eb28-4870-bbcd-e6baa10635ca"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customers/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customers",
+								"{{customer_id}}"
+							]
+						},
+						"description": "Retrieve detailed customer information by customer ID. Returns customer details with KPI data including subscription metrics, payment history, and activity summary."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer Subscriptions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customers/subscription/{{customer_id}}?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customers",
+								"subscription",
+								"{{customer_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Number of records per page"
+								}
+							]
+						},
+						"description": "Retrieve customer's subscription history with pagination. Returns list of subscriptions associated with the customer including plan, tier, and payment details."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Customer Billing",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/customers/billing/{{customer_id}}?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customers",
+								"billing",
+								"{{customer_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Number of records per page"
+								}
+							]
+						},
+						"description": "Retrieve customer's billing information with pagination. Returns subscription-based billing data showing latest amounts and payment status for each subscription."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Customer",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Smith\",\n  \"cell_number\": 8866519945,\n  \"email\": \"himanshu841@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/customers/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customers",
+								"{{customer_id}}"
+							]
+						},
+						"description": "Update customer details by ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customer Notification Preferences",
+			"item": [
+				{
+					"name": "Set Notification Preferences",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"payment_notification\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/notification-preferences",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification-preferences"
+							]
+						},
+						"description": "Create or update notification preferences"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notification Preferences",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/notification-preferences",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification-preferences"
+							]
+						},
+						"description": "Retrieve current notification preferences"
+					},
+					"response": []
+				}
+			],
+			"description": "Manage customer notification preferences (create/update and retrieve)."
+		},
+		{
+			"name": "Notification Settings",
+			"item": [
+				{
+					"name": "Set Notification Settings",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"event_type\": 1,\n  \"merchant_id\": {{merchant_id}},\n  \"merchant_is_sms\": 1,\n  \"merchant_is_email\": 1,\n  \"merchant_is_whatsapp\": 1,\n  \"customer_is_sms\": 0,\n  \"customer_is_email\": 1,\n  \"customer_is_whatsapp\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/setting/notification_settings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"notification_settings"
+							]
+						},
+						"description": "Create or update notification delivery settings for a merchant/event type"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notification Settings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/setting/notification_settings?merchant_id={{merchant_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"notification_settings"
+							],
+							"query": [
+								{
+									"key": "merchant_id",
+									"value": "{{merchant_id}}"
+								}
+							]
+						},
+						"description": "Retrieve notification delivery settings filtered by merchant_id"
+					},
+					"response": []
+				}
+			],
+			"description": "Notification Settings management: define and fetch merchant/customer notification channels per event."
+		},
+		{
+			"name": "Activities",
+			"item": [
+				{
+					"name": "List Activities",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/activities?page=1&per_page=10&search=abc&merchant_id=4626,4628&sort_by=merchant_name&sort_order=desc&start_date=2025-10-09&end_date=2025-10-09",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"activities"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "abc"
+								},
+								{
+									"key": "merchant_id",
+									"value": "4626,4628"
+								},
+								{
+									"key": "sort_by",
+									"value": "merchant_name"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-10-09"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-09"
+								}
+							]
+						},
+						"description": "GET list of activities with filters"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Activity by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer dcebc8693af5351715d18fc38e1cd1006f23e151178e269d57ac805644e4a3ab"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/activities/5f6efc52-a6d6-4596-aa8c-d02f6208eaed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"activities",
+								"5f6efc52-a6d6-4596-aa8c-d02f6208eaed"
+							]
+						},
+						"description": "GET a single activity by its UUID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "KPIS",
+			"item": [
+				{
+					"name": "Get KPIS",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/kpis?type=3&start_date=2025-11-10&end_date=2025-12-09",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"kpis"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "3"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-11-10"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-12-09"
+								}
+							]
+						},
+						"description": "GET list of activities with filters"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Billings",
+			"item": [
+				{
+					"name": "Get Billings (List)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/billings?page=1&per_page=10&search=INV-9b97fe9c&sort_by=customer_name&sort_order=asc&start_date=2025-10-09&end_date=2025-10-09&payment_status=success",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"billings"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "INV-9b97fe9c"
+								},
+								{
+									"key": "sort_by",
+									"value": "customer_name"
+								},
+								{
+									"key": "sort_order",
+									"value": "asc"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-10-09"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-09"
+								},
+								{
+									"key": "payment_status",
+									"value": "success"
+								}
+							]
+						},
+						"description": "Get billings filtered by invoice number, date range and payment status"
+					},
+					"response": []
+				}
+			],
+			"description": "Billing endpoints for listing and filtering billings"
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "Get Transactions (List)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/transactions?page=1&per_page=10&search=INV-9b97fe9c&sort_by=amount&sort_order=asc&start_date=2025-10-09&end_date=2025-10-09&payment_status=success,failed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "INV-9b97fe9c"
+								},
+								{
+									"key": "sort_by",
+									"value": "amount"
+								},
+								{
+									"key": "sort_order",
+									"value": "asc"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-10-09"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-09"
+								},
+								{
+									"key": "payment_status",
+									"value": "success,failed"
+								}
+							]
+						},
+						"description": "List transactions with filtering: invoice search, date range, sort, and multiple payment statuses"
+					},
+					"response": []
+				}
+			],
+			"description": "Transaction endpoints for listing and filtering transactions"
+		},
+		{
+			"name": "Manage Team",
+			"item": [
+				{
+					"name": "Team Permission",
+					"item": [
+						{
+							"name": "Upsert Team Permission",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "version",
+										"value": "v1",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"CREATE_EDIT_PLANS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 1\n    },\n    \"ARCHIVE_PLANS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 0,\n        \"is_analyst_access\": 0\n    },\n    \"PLAN_VERSIONING\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 0,\n        \"is_analyst_access\": 0\n    },\n    \"CONFIGURE_BILLING_FREQUENCY_AND_TIERS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 0,\n        \"is_analyst_access\": 0\n    },\n    \"VIEW_SUBSCRIPTIONS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 1\n    },\n    \"CANCEL_SUBSCRIPTIONS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"RETRY_PAYMENTS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"RESEND_ACTIVATION_LINK\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"SUBSCRIPTION_UPGRADE_DOWNGRADE_PLAN\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"CUSTOMER_UPGRADE_DOWNGRADE_PLAN\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"SEND_RETRY_OR_UPGRADE_CARD_LINKS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"COMMUNICATION_UPGRADE_DOWNGRADE_PLANS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 0\n    },\n    \"VIEW_DASHBOARD_METRICS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 1\n    },\n    \"DOWNLOAD_REPORTS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 1\n    },\n    \"SUBSCRIPTION_PERFORMANCE_DRILLDOWN\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 1,\n        \"is_analyst_access\": 1\n    },\n    \"VIEW_API_KEYS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 0,\n        \"is_analyst_access\": 0\n    },\n    \"CONFIGURE_WEBHOOKS\": {\n        \"is_admin_access\": 1,\n        \"is_member_access\": 0,\n        \"is_analyst_access\": 0\n    }\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/manage-team/configure-permissions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage-team",
+										"configure-permissions"
+									]
+								},
+								"description": "Create a new manage-team member (invite). Use assigned_role and status as codes (1,2...) or names if supported by API."
+							},
+							"response": []
+						},
+						{
+							"name": "Upsert Team Permission Copy",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "version",
+										"value": "v1",
+										"type": "text"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/manage-team/configure-permissions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"manage-team",
+										"configure-permissions"
+									]
+								},
+								"description": "Create a new manage-team member (invite). Use assigned_role and status as codes (1,2...) or names if supported by API."
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "List Members",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/manage-team?page=1&per_page=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"manage-team"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "search",
+									"value": "ayb",
+									"disabled": true
+								},
+								{
+									"key": "sort_by",
+									"value": "member_name",
+									"disabled": true
+								},
+								{
+									"key": "sort_order",
+									"value": "desc",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "10"
+								},
+								{
+									"key": "start_date",
+									"value": "2025-10-29",
+									"disabled": true
+								},
+								{
+									"key": "end_date",
+									"value": "2025-10-30",
+									"disabled": true
+								},
+								{
+									"key": "role",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "2",
+									"disabled": true
+								}
+							]
+						},
+						"description": "List team members with filters: search, date range, role, status, pagination."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"member_name\": \"subhash\",\n  \"email\": \"subhash@example.com\",\n  \"cell_number\": \"9264236712\",\n  \"assigned_role\": \"1\",\n  \"invitation_method\": {\n    \"via\": [\"email\",\"sms\",\"whatsapp\"]\n  },\n  \"status\": \"1\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/manage-team",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"manage-team"
+							]
+						},
+						"description": "Create a new manage-team member (invite). Use assigned_role and status as codes (1,2...) or names if supported by API."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Member by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/manage-team/{{member_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"manage-team",
+								"{{member_id}}"
+							]
+						},
+						"description": "Retrieve a manage-team member by ID. Set collection variable 'member_id' before running or replace in the URL."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Member",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"member_name\": \"subhash77\",\n    \"cell_number\": \"9906543217\",\n    \"email\": \"subhash77@example.com\",\n    \"assigned_role\": \"2\",\n    \"invitation_method\": {\n        \"via\": [\n            \"email\",\n            \"sms\",\n            \"whatsapp\"\n        ]\n    },\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/manage-team/{{member_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"manage-team",
+								"{{member_id}}"
+							]
+						},
+						"description": "Update an existing manage-team member by ID. Set 'member_id' collection variable or replace in URL."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Invite",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/manage-team/{{member_id}}/cancel-invite",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"manage-team",
+								"{{member_id}}",
+								"cancel-invite"
+							]
+						},
+						"description": "Cancel an invitation for a manage-team member. Use POST to /manage-team/{id}/cancel-invite."
+					},
+					"response": []
+				}
+			],
+			"description": "Manage Team APIs: list, create, retrieve, update, and cancel invite"
+		},
+		{
+			"name": "Export",
+			"item": [
+				{
+					"name": "Export pdf, csv, excel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"startdate\": \"2025-09-28\",\n    \"enddate\": \"2025-10-29\",\n    \"type\": \"pdf\",\n    \"delivery\": \"instant\",\n    \"email\": \"\",\n    \"entity\": \"plan\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/export",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"export"
+							]
+						},
+						"description": "Create a plan as draft (plan_status: 3) - can be saved without tiers"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Refunds",
+			"item": [
+				{
+					"name": "List Refunds",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/refunds?page=1&per_page=10&sort_by=created_at&sort_order=desc&search=&payment_status=&payment_method=&start_date=&end_date=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"refunds"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "10",
+									"description": "Items per page"
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at",
+									"description": "Sort field"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc",
+									"description": "Sort order"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by fields (optional)"
+								},
+								{
+									"key": "payment_status",
+									"value": "",
+									"description": "Filter by refund status (optional)"
+								},
+								{
+									"key": "payment_method",
+									"value": "",
+									"description": "Filter by payment method (optional)"
+								},
+								{
+									"key": "start_date",
+									"value": "",
+									"description": "Filter from date (YYYY-MM-DD)"
+								},
+								{
+									"key": "end_date",
+									"value": "",
+									"description": "Filter to date (YYYY-MM-DD)"
+								}
+							]
+						},
+						"description": "Get paginated list of refunds with role-based filters, search, sorting and pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Refund by Transaction ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refund_type\": \"partial\",\n  \"amount\": 10.5,\n  \"reason\": \"Customer requested refund\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/refunds/{{transection_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"refunds",
+								"{{transection_id}}"
+							]
+						},
+						"description": "Create a refund request for the given transaction ID. Status will be set to PAYMENT.REQUESTED."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Settings - Webhook Endpoints",
+			"item": [
+				{
+					"name": "Get Webhook Endpoints (List)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/setting/webhook_endpoints?search=&merchant_id=&plan_status=1&billing_type=auto-debit&currency=QAR&sort_by=created_at&sort_order=desc&plan_fields=&tier_fields=&frequency_fields=&exclude_audit_fields=false&exclude_metadata=false",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"webhook_endpoints"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search term for webhook endpoints"
+								},
+								{
+									"key": "merchant_id",
+									"value": "",
+									"description": "Filter by merchant ID"
+								},
+								{
+									"key": "plan_status",
+									"value": "1",
+									"description": "Filter by plan status"
+								},
+								{
+									"key": "billing_type",
+									"value": "auto-debit",
+									"description": "Filter by billing type"
+								},
+								{
+									"key": "currency",
+									"value": "QAR",
+									"description": "Filter by currency"
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at",
+									"description": "Sort by field"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc",
+									"description": "Sort order (asc/desc)"
+								},
+								{
+									"key": "plan_fields",
+									"value": "",
+									"description": "Plan fields to include"
+								},
+								{
+									"key": "tier_fields",
+									"value": "",
+									"description": "Tier fields to include"
+								},
+								{
+									"key": "frequency_fields",
+									"value": "",
+									"description": "Frequency fields to include"
+								},
+								{
+									"key": "exclude_audit_fields",
+									"value": "false",
+									"description": "Exclude audit fields"
+								},
+								{
+									"key": "exclude_metadata",
+									"value": "false",
+									"description": "Exclude metadata"
+								}
+							]
+						},
+						"description": "Retrieve list of webhook endpoints with filtering and sorting options"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Webhook Endpoint",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"endpoint_url\": \"https://example.com/webhook\",\n    \"alert_email\": \"ops@example.com\",\n    \"description\": \"order events webhook\",\n    \"payment_succeeded\": 1,\n    \"payment_failed\": 0,\n    \"subscription_created\": 1,\n    \"subscription_updated\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/setting/webhook_endpoints",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"webhook_endpoints"
+							]
+						},
+						"description": "Create a new webhook endpoint to receive events for subscription and payment activities"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Webhook Endpoint",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"endpoint_url\": \"https://example.com/new-webhook\",\n    \"alert_email\": \"ops@example.com\",\n    \"description\": \"endpoint\",\n    \"payment_succeeded\": 1,\n    \"payment_failed\": 0,\n    \"subscription_created\": 0,\n    \"subscription_updated\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/setting/webhook_endpoints/{{endpoint_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"webhook_endpoints",
+								"{{endpoint_id}}"
+							]
+						},
+						"description": "Update an existing webhook endpoint configuration including URL, alert email, and event subscriptions"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Webhook Endpoint Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/setting/webhook_endpoints/{{endpoint_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"webhook_endpoints",
+								"{{endpoint_id}}",
+								"status"
+							]
+						},
+						"description": "Update webhook endpoint status (activate/deactivate)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Webhook Endpoint",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/setting/webhook_endpoints/{{endpoint_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"webhook_endpoints",
+								"{{endpoint_id}}"
+							]
+						},
+						"description": "Delete a webhook endpoint permanently"
+					},
+					"response": []
+				}
+			],
+			"description": "Webhook endpoint management endpoints for configuring event notifications"
+		},
+		{
+			"name": "Settings - Discount Coupons",
+			"item": [
+				{
+					"name": "Create Discount Coupon",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"coupon_code\": \"WELCOME13\",\n    \"discount\": 10,\n    \"discount_type\": 2,\n    \"usage\": 1,\n    \"number_of_uses\": 100,\n    \"applicable\": \"all\",\n    \"coupon_expiry\": \"2026-01-01T00:00:00Z\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/setting/discount_coupons",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"discount_coupons"
+							]
+						},
+						"description": "Create a new discount coupon with specified discount amount or percentage and usage limits"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Discount Coupons (List)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/setting/discount_coupons",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"setting",
+								"discount_coupons"
+							]
+						},
+						"description": "Retrieve list of all discount coupons with their current usage and expiry status"
+					},
+					"response": []
+				}
+			],
+			"description": "Discount coupon management endpoints for creating and managing promotional codes"
+		},
+		{
+			"name": "Settings - Branding",
+			"item": [
+				{
+					"name": "Update Branding",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"brand_name\": \"Brand Name\",\n    \"brand_email\": \"support@sadad.qa\",\n    \"phone_number\": \"87878888\",\n    \"link\": \"www.subscriptions.com/link\",\n    \"link_suffix\": \"link\",\n    \"link_address\": \"www.subscriptions.com/link\",\n    \"primary_color\": \"#601f33\",\n    \"background_color\": \"#d6c2c2\",\n    \"background_type\": 2,\n    \"logo_file_id\": \"05a3329a-f449-461b-9471-8d5b347afc84\",\n    \"background_pattern_file_id\": null,\n    \"background_image_file_id\": null,\n    \"brand_logo\": null,\n    \"background_pattern_url\": \"https://sd.secretdemo.com/subscription/assets/icons/Group 675961331.svg\",\n    \"background_image_url\": null\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/branding",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"branding"
+							]
+						},
+						"description": "Update company branding settings including brand name, colors, logo, and other visual customizations"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Branding",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "version",
+								"value": "v1",
+								"description": "API version header for routing to correct service version",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/branding",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"branding"
+							]
+						},
+						"description": "Retrieve current branding configuration including colors, logos, and customization settings"
+					},
+					"response": []
+				}
+			],
+			"description": "Branding configuration endpoints for managing visual customizations and brand settings"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					"// Set default base URL if not already set",
+					"if (!pm.collectionVariables.get('base_url')) {",
+					"    pm.collectionVariables.set('base_url', 'http://localhost:8000');",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					"// Global test script for all requests",
+					"if (pm.response && pm.response.responseTime !== undefined) {",
+					"    pm.test('Response time is less than 5000ms', function () {",
+					"        pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"    });",
+					"}",
+					"",
+					"pm.test('Response has proper content type', function () {",
+					"    if (pm.response && pm.response.code) {",
+					"        const contentType = pm.response.headers.get('Content-Type');",
+					"        if (pm.response.code >= 200 && pm.response.code < 300) {",
+					"            pm.expect(contentType).to.match(/(application\\/json|text\\/plain)/);",
+					"        }",
+					"    }",
+					"});",
+					"",
+					"// Auto-extract IDs from Plan API responses",
+					"if (pm.response.code === 200 || pm.response.code === 201) {",
+					"    try {",
+					"        const responseJson = pm.response.json();",
+					"        ",
+					"        // Extract plan ID from various response structures",
+					"        if (responseJson.data && responseJson.data.id) {",
+					"            pm.collectionVariables.set('plan_id', responseJson.data.id);",
+					"            console.log('Plan ID extracted:', responseJson.data.id);",
+					"        } else if (responseJson.data && responseJson.data.plan && responseJson.data.plan.id) {",
+					"            pm.collectionVariables.set('plan_id', responseJson.data.plan.id);",
+					"            console.log('Plan ID extracted:', responseJson.data.plan.id);",
+					"        }",
+					"        ",
+					"        // Extract tier ID",
+					"        if (responseJson.data && responseJson.data.plan_tier && responseJson.data.plan_tier.id) {",
+					"            pm.collectionVariables.set('tier_id', responseJson.data.plan_tier.id);",
+					"            console.log('Tier ID extracted:', responseJson.data.plan_tier.id);",
+					"        }",
+					"        ",
+					"        // Extract frequency ID",
+					"        if (responseJson.data && responseJson.data.tier_frequency && responseJson.data.tier_frequency.id) {",
+					"            pm.collectionVariables.set('frequency_id', responseJson.data.tier_frequency.id);",
+					"            console.log('Frequency ID extracted:', responseJson.data.tier_frequency.id);",
+					"        }",
+					"        ",
+					"        ",
+					"        // Log successful response",
+					"        if (responseJson.message) {",
+					"            console.log('Response:', responseJson.message);",
+					"        }",
+					"    } catch (e) {",
+					"        console.log('Error parsing response:', e);",
+					"    }",
+					"}",
+					"",
+					"// Log response for debugging",
+					"console.log('Response Status:', pm.response.status);",
+					"console.log('Response Time:', pm.response.responseTime + 'ms');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"description": "Local development server URL for the FastAPI application with API prefix"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"description": "Authentication token for all API requests (set by Sadad Login and updated by Sadad Verify)"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"description": "Current user ID for user-specific operations"
+		},
+		{
+			"key": "audit_log_id",
+			"value": "",
+			"description": "Audit log ID for testing specific audit log operations"
+		},
+		{
+			"key": "merchant_id",
+			"value": "",
+			"description": "Merchant ID for external authentication (Sadad v6)"
+		},
+		{
+			"key": "userid",
+			"value": "",
+			"description": "User ID from Sadad login response"
+		},
+		{
+			"key": "expires_at",
+			"value": "",
+			"description": "Token expiration time from Sadad verify response"
+		},
+		{
+			"key": "plan_id",
+			"value": "",
+			"description": "Plan ID for plan-specific operations"
+		},
+		{
+			"key": "tier_id",
+			"value": "",
+			"description": "Plan Tier ID for tier-specific operations"
+		},
+		{
+			"key": "frequency_id",
+			"value": "",
+			"description": "Tier Frequency ID for frequency-specific operations"
+		},
+		{
+			"key": "public_link",
+			"value": "",
+			"description": "Public link for accessing plan information without authentication"
+		},
+		{
+			"key": "deviceid",
+			"value": "",
+			"description": "Device ID for token caching and cleanup"
+		},
+		{
+			"key": "name",
+			"value": "",
+			"description": "User name from login/verify response"
+		},
+		{
+			"key": "permissions",
+			"value": "",
+			"description": "User permissions from verify response"
+		},
+		{
+			"key": "is_mawedi_enable",
+			"value": "",
+			"description": "Mawedi enable status from verify response"
+		},
+		{
+			"key": "is_sadad_subscription_recurring",
+			"value": "",
+			"description": "Sadad subscription recurring status from verify response"
+		},
+		{
+			"key": "card_id",
+			"value": "",
+			"description": "Payment card ID for wallet operations"
+		},
+		{
+			"key": "dev_base_url",
+			"value": "https://sd.secretdemo.com/subscription/api",
+			"description": "Development server URL for testing against the dev environment"
+		},
+		{
+			"key": "cell_number",
+			"value": "",
+			"description": "User cell number from login response"
+		},
+		{
+			"key": "role_id",
+			"value": "",
+			"description": "User role ID from login/verify response (1=merchant, 2=customer)"
+		},
+		{
+			"key": "transection_id",
+			"value": "",
+			"description": "Transaction ID to refund; used in POST /refunds/{{transection_id}}"
+		}
+	]
+}
